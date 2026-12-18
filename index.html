@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhataLive — Digital Khata &amp; Customer Passbook</title>
+  <meta name="description" content="A simple shop ledger with customer passbooks, UPI QR payments and WhatsApp statements. Data is stored in this browser." />
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-card: #fcfbf8;
+      --bg-soft: #ece7dd;
+      --bg-hover: #f7f3eb;
+
+      --ink-main: #27272a;
+      --ink-sub: #52525b;
+      --ink-muted: #71717a;
+
+      --line-soft: #e2dcd0;
+      --line-mid: #cfc7b8;
+
+      --sage: #3b6956;
+      --sage-hover: #2d5344;
+      --sage-soft: #e6efe9;
+      --sage-ring: rgba(59, 105, 86, 0.16);
+
+      --terracotta: #c25949;
+      --terracotta-hover: #a64637;
+      --terracotta-soft: #fbeae7;
+      --terracotta-line: #f0c5bd;
+
+      --leaf: #367552;
+      --leaf-hover: #295d40;
+      --leaf-soft: #e6f1ea;
+      --leaf-line: #bcdec9;
+
+      --amber-warm: #8f5412;
+      --amber-soft: #f8f1e3;
+      --amber-line: #e4cfa9;
+
+      --wa: #2b6761;
+      --wa-hover: #20504b;
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-pill: 999px;
+
+      --shadow-gentle: 0 2px 10px rgba(39, 39, 42, 0.045);
+      --shadow-float: 0 12px 28px rgba(39, 39, 42, 0.14);
+      --shadow-modal: 0 22px 48px rgba(39, 39, 42, 0.2);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.52;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    /* ==================== CUSTOMER LIVE PREVIEW TOP DARK BANNER ==================== */
+    .preview-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1c1b18;
+      color: #f9f7f2;
+      border-bottom: 2px solid #52525b;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-float);
+    }
+
+    .preview-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-exit-dark {
+      background: #fcfbf8;
+      color: #1c1b18;
+      border: 1px solid #d4d4d8;
+    }
+
+    .btn-exit-dark:hover {
+      background: #e4e4e7;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-xs {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    .btn-sage:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-soft {
+      background: var(--bg-card);
+      color: var(--ink-main);
+      border-color: var(--line-soft);
+    }
+
+    .btn-soft:hover {
+      background: var(--bg-soft);
+      border-color: var(--line-mid);
+    }
+
+    .btn-udhar {
+      background: var(--terracotta);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .btn-udhar:hover {
+      background: var(--terracotta-hover);
+    }
+
+    .btn-jama {
+      background: var(--leaf);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .btn-jama:hover {
+      background: var(--leaf-hover);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    /* ==================== SHELL ==================== */
+    .shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 68px;
+    }
+
+    @media (min-width: 640px) {
+      .shell {
+        padding: 24px 20px 76px;
+      }
+    }
+
+    /* ==================== HEADER ==================== */
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-gentle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sage);
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
+    }
+
+    .shop-title {
+      font-size: 1.36rem;
+      font-weight: 750;
+      color: var(--ink-main);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--leaf-hover);
+      background: var(--leaf-soft);
+      border: 1px solid var(--leaf-line);
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    .upi-line {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .upi-tag {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      color: var(--ink-sub);
+      font-weight: 650;
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* ==================== KPI CARDS ==================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-gentle);
+    }
+
+    .kpi-card.pending-kpi {
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .kpi-card.customers-kpi {
+      border-left: 4px solid var(--sage);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--ink-sub);
+      margin-bottom: 5px;
+    }
+
+    .kpi-val-red {
+      font-size: 1.78rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-val-dark {
+      font-size: 1.78rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* ==================== BILL BLAST FLAGSHIP CTA BANNER ==================== */
+    .blast-banner {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-line);
+      border-radius: var(--r-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-gentle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .blast-banner-title {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: var(--amber-warm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blast-count-badge {
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 750;
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .blast-banner-sub {
+      font-size: 0.81rem;
+      color: var(--ink-sub);
+      margin-top: 3px;
+    }
+
+    /* ==================== SEARCH & ADD TOOLBAR ==================== */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-glyph {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 10px 14px 10px 37px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-sm);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink-main);
+      box-shadow: var(--shadow-gentle);
+    }
+
+    .search-field:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px var(--sage-ring);
+    }
+
+    /* ==================== PANELS & CUSTOMER ROWS ==================== */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-gentle);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      padding: 13px 18px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-heading {
+      font-size: 0.93rem;
+      font-weight: 750;
+      color: var(--ink-main);
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--ink-sub);
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    .cust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      transition: background-color 0.14s ease;
+    }
+
+    .cust-row:last-child {
+      border-bottom: none;
+    }
+
+    .cust-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .cust-main-click {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 240px;
+      cursor: pointer;
+    }
+
+    .initials {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      color: var(--sage-hover);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #c6dcd1;
+    }
+
+    .cust-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cust-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cust-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink-main);
+    }
+
+    .cust-phone {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+    }
+
+    .cust-note {
+      font-size: 0.83rem;
+      color: var(--ink-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .cust-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .repeat-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-mid);
+      color: var(--ink-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .repeat-btn:hover {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-hover);
+    }
+
+    .bal-block {
+      text-align: right;
+      min-width: 82px;
+      cursor: pointer;
+    }
+
+    .bal-val {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .bal-due {
+      color: var(--terracotta);
+    }
+
+    .bal-clear {
+      color: var(--leaf);
+    }
+
+    .bal-tag {
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+    }
+
+    .empty-msg {
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ==================== BILL BLAST QUEUE ROWS ==================== */
+    .blast-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .blast-row:last-child {
+      border-bottom: none;
+    }
+
+    .blast-row.is-sent {
+      background: #f8fbf9;
+    }
+
+    .blast-cust-info {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .blast-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sent-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-mid);
+      background: var(--bg-card);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sent-toggle-btn.sent-active {
+      background: var(--leaf-soft);
+      border-color: var(--leaf-line);
+      color: var(--leaf-hover);
+    }
+
+    /* ==================== LEDGER & CUSTOMER PASSBOOK VIEW ==================== */
+    .ledger-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .profile-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-gentle);
+      margin-bottom: 16px;
+    }
+
+    .profile-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .profile-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .balance-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-md);
+      padding: 11px 16px;
+      text-align: left;
+      min-width: 170px;
+    }
+
+    @media (min-width: 600px) {
+      .balance-card {
+        text-align: right;
+      }
+    }
+
+    .ledger-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .ledger-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .wa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .wa-note {
+      font-size: 0.81rem;
+      color: var(--ink-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Customer Live Passbook QR & Payment Card */
+    .qr-passbook-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-mid);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-gentle);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .qr-passbook-card {
+        grid-template-columns: auto 1fr;
+      }
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto;
+    }
+
+    .qr-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .qr-details-title {
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .qr-details-sub {
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+    }
+
+    .qr-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==================== TRANSACTIONS ==================== */
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .tx-row:last-child {
+      border-bottom: none;
+    }
+
+    .tx-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tx-title {
+      font-weight: 650;
+      font-size: 0.94rem;
+      color: var(--ink-main);
+      word-break: break-word;
+    }
+
+    .locked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      padding: 1px 8px;
+      border-radius: var(--r-pill);
+    }
+
+    .pending-verify-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 750;
+      color: var(--amber-warm);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .tx-time {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .tx-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tx-amt {
+      font-weight: 750;
+      font-size: 0.9rem;
+      padding: 5px 11px;
+      border-radius: var(--r-sm);
+      white-space: nowrap;
+    }
+
+    .tx-amt.credit {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid var(--terracotta-line);
+    }
+
+    .tx-amt.payment {
+      background: var(--leaf-soft);
+      color: var(--leaf);
+      border: 1px solid var(--leaf-line);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 39, 42, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 65;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-card);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-modal);
+      border: 1px solid var(--line-soft);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-top {
+      padding: 14px 18px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-heading {
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--ink-main);
+    }
+
+    .modal-x {
+      background: transparent;
+      border: none;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 7px;
+    }
+
+    .modal-x:hover {
+      background: var(--bg-card);
+      color: var(--ink-main);
+    }
+
+    .modal-content {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 650;
+      color: var(--ink-sub);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink-main);
+      background: #ffffff;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px var(--sage-ring);
+    }
+
+    .chips-caption {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .item-chip-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      color: var(--ink-main);
+      font-family: inherit;
+      border-radius: var(--r-pill);
+      padding: 6px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .item-chip-btn:hover {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-hover);
+    }
+
+    .field-err {
+      color: var(--terracotta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 17px;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ==================== TOAST ==================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink-main);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      font-weight: 650;
+      box-shadow: var(--shadow-float);
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+
+    .language-control select { background: var(--bg-card); border: 1px solid var(--line-mid); border-radius: 9px; color: var(--ink-main); font: inherit; }
+    .field-input[aria-invalid="true"] { border-color: var(--terracotta); box-shadow: 0 0 0 2px rgba(194,89,73,.12); }
+    .field-err:empty { display:none; }
+    .field-err { margin-top:8px; }
+    @media (max-width: 620px) {
+      .header-right { flex-wrap:wrap; justify-content:flex-start; }
+      .language-control { width:100%; }
+    }
+
+
+    /* ==================== KHATALIVE PRODUCT UI REFRESH ==================== */
+    :root {
+      --bg-page: #f5f7f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f0f4f1;
+      --bg-hover: #f7faf8;
+      --ink-main: #1f2b25;
+      --ink-sub: #526159;
+      --ink-muted: #7b8981;
+      --line-soft: #e4ebe6;
+      --line-mid: #d3dfd7;
+      --sage: #286448;
+      --sage-hover: #1e5038;
+      --sage-soft: #eaf3ed;
+      --sage-ring: rgba(40, 100, 72, .15);
+      --terracotta: #bd5949;
+      --terracotta-hover: #a44739;
+      --leaf: #2e8057;
+      --leaf-hover: #236844;
+      --wa: #19745c;
+      --wa-hover: #125b48;
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --shadow-gentle: 0 4px 18px rgba(31, 52, 40, .045);
+      --shadow-float: 0 16px 36px rgba(31, 52, 40, .16);
+    }
+    body { background: var(--bg-page); color: var(--ink-main); line-height: 1.55; }
+    .shell { max-width: 1120px; padding: 28px 22px 76px; }
+    .header-card {
+      background: #fff; border: 1px solid var(--line-soft); border-radius: 22px;
+      padding: 22px 24px; box-shadow: 0 5px 24px rgba(31,52,40,.045);
+      margin-bottom: 20px;
+    }
+    .brand-mark { font-size: .7rem; letter-spacing: .11em; color: var(--sage); margin-bottom: 8px; }
+    .shop-title { font-size: clamp(1.3rem, 2.5vw, 1.7rem); letter-spacing: -.035em; }
+    .pro-badge {
+      background: #edf5ef; color: #286448; border: 1px solid #d9e9dd;
+      border-radius: 999px; padding: 5px 10px; font-size: .7rem; letter-spacing: .01em;
+    }
+    .upi-line { margin-top: 8px; color: var(--ink-muted); }
+    .upi-tag { background: #f5f8f6; border-color: var(--line-soft); border-radius: 8px; padding: 3px 9px; }
+    .header-right { gap: 10px; }
+    .language-control { color: var(--ink-sub); }
+    .language-control select { min-height: 42px; }
+    .btn {
+      min-height: 42px; border-radius: 11px; padding: 10px 15px;
+      font-size: .88rem; font-weight: 700; letter-spacing: -.005em;
+    }
+    .btn-sm { min-height: 36px; }
+    .btn-sage { box-shadow: 0 3px 8px rgba(40,100,72,.13); }
+    .btn-udhar, .btn-jama { min-height: 50px; border-radius: 13px; font-size: .96rem; }
+    .kpi-grid { gap: 16px; margin-bottom: 18px; }
+    .kpi-card {
+      min-height: 132px; padding: 20px 22px; border-radius: 18px;
+      border: 1px solid var(--line-soft); box-shadow: var(--shadow-gentle);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .kpi-card.pending-kpi { border-left: 4px solid #d46c5b; }
+    .kpi-card.customers-kpi { border-left: 4px solid #4c8b68; }
+    .kpi-label { font-size: .82rem; font-weight: 700; color: var(--ink-sub); }
+    .kpi-val-red, .kpi-val-dark { font-size: clamp(1.8rem, 4vw, 2.15rem); letter-spacing: -.045em; margin-top: 2px; }
+    .kpi-sub { font-size: .78rem; color: var(--ink-muted); }
+    .blast-banner {
+      background: #edf5ef; border: 1px solid #dcebe0; border-radius: 18px;
+      padding: 18px 20px; margin-bottom: 20px; box-shadow: none;
+    }
+    .blast-banner-title { color: #244f38; font-size: 1rem; }
+    .blast-banner-sub { color: #5c7063; font-size: .84rem; margin-top: 5px; }
+    .blast-count-badge { background: #dcebe0; color: #24583c; }
+    .toolbar { gap: 12px; margin-bottom: 18px; }
+    .search-field { min-height: 48px; border-radius: 12px; border-color: var(--line-mid); background: #fff; padding-left: 42px; }
+    .search-glyph { left: 15px; display: flex; align-items: center; }
+    .panel { border: 1px solid var(--line-soft); border-radius: 19px; box-shadow: var(--shadow-gentle); margin-bottom: 18px; }
+    .panel-head { min-height: 58px; padding: 15px 20px; background: #fff; border-bottom: 1px solid var(--line-soft); }
+    .panel-heading { font-size: .98rem; letter-spacing: -.01em; }
+    .pill { padding: 5px 11px; background: #f5f8f6; border-color: var(--line-soft); }
+    .cust-row { padding: 17px 20px; gap: 14px; }
+    .cust-row:hover { background: #f8fbf9; }
+    .initials { width: 46px; height: 46px; border-radius: 15px; background: #edf5ef; border-color: #d9e9dd; color: #286448; }
+    .cust-name { font-size: .98rem; }
+    .cust-phone { margin-top: 2px; }
+    .bal-val { font-size: 1.08rem; }
+    .repeat-btn { min-height: 36px; border-radius: 9px; }
+    .ledger-nav { margin-bottom: 16px; }
+    .profile-box { padding: 22px; border-radius: 20px; }
+    .balance-card { background: #f4f7f4; border-color: var(--line-soft); border-radius: 14px; padding: 14px 17px; }
+    .ledger-actions { gap: 12px; margin-bottom: 16px; }
+    .wa-row { padding-top: 17px; }
+    .qr-passbook-card { border-radius: 18px; border-color: var(--line-soft); box-shadow: var(--shadow-gentle); }
+    .tx-row { padding: 16px 20px; }
+    .modal-bg { padding: 18px; backdrop-filter: blur(5px); background: rgba(18, 31, 23, .48); }
+    .modal-box { width: min(100%, 520px); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: 0 24px 70px rgba(20,35,26,.22); overflow: hidden; }
+    .modal-top { padding: 19px 22px; background: #fff; border-bottom: 1px solid var(--line-soft); }
+    .modal-heading { font-size: 1.08rem; letter-spacing: -.02em; }
+    .modal-content { padding: 22px; }
+    .field-group { margin-bottom: 18px; }
+    .field-label { display: block; font-size: .83rem; color: #435349; margin-bottom: 7px; }
+    .field-input { width: 100%; min-height: 47px; border: 1px solid #d7e1da; border-radius: 11px; padding: 11px 13px; background: #fff; font: inherit; color: var(--ink-main); }
+    textarea.field-input { min-height: 112px; resize: vertical; }
+    .field-input:focus, .search-field:focus { border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-ring); outline: none; }
+    .modal-foot { padding: 14px 22px; background: #f8faf8; border-top: 1px solid var(--line-soft); }
+    .modal-x { width: 36px; height: 36px; border-radius: 10px; }
+    .toast { border-radius: 12px; padding: 12px 18px; font-size: .87rem; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(40,100,72,.3); outline-offset: 2px; }
+    @media (min-width: 760px) {
+      .shell { padding-top: 34px; }
+      .header-card { padding: 24px 28px; }
+      .kpi-card { min-height: 145px; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 14px 12px 44px; }
+      .header-card { padding: 17px; gap: 14px; border-radius: 17px; }
+      .header-info { flex-basis: 100%; }
+      .header-right { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+      .header-right > .btn { min-height: 44px; }
+      .language-control { justify-self: end; }
+      .language-control select { min-width: 104px !important; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .kpi-card { min-height: 118px; padding: 14px 13px; border-radius: 14px; }
+      .kpi-label { font-size: .74rem; line-height: 1.35; }
+      .kpi-val-red, .kpi-val-dark { font-size: 1.55rem; }
+      .kpi-sub { font-size: .68rem; line-height: 1.35; }
+      .blast-banner { padding: 15px; gap: 12px; border-radius: 15px; }
+      .blast-banner > button { width: 100%; }
+      .toolbar { display: grid; grid-template-columns: 1fr; }
+      .toolbar > button { width: 100%; min-height: 46px; }
+      .panel { border-radius: 15px; }
+      .panel-head { padding: 13px 15px; }
+      .cust-row { padding: 14px 13px; gap: 10px; }
+      .cust-main-click { flex-basis: 100%; }
+      .cust-side { width: 100%; justify-content: space-between; padding-left: 57px; }
+      .bal-block { text-align: left; }
+      .profile-box { padding: 16px; }
+      .profile-head { gap: 12px; }
+      .balance-card { width: 100%; }
+      .wa-row { align-items: stretch; }
+      .wa-row .btn { width: 100%; }
+      .qr-passbook-card { padding: 15px; }
+      .qr-action-row { flex-direction: column; }
+      .qr-action-row .btn { width: 100%; }
+      .modal-bg { padding: 10px; align-items: end; }
+      .modal-box { max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 14px 14px; }
+      .modal-content { padding: 18px; }
+      .modal-top { padding: 16px 18px; }
+      .modal-foot { padding: 12px 18px; }
+      .modal-foot .btn { flex: 1; }
+    }
+    @media (max-width: 360px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .header-right { grid-template-columns: 1fr; }
+      .language-control { justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    /* Modal layout fix: keep action buttons visible; scroll only the form body. */
+    .modal-box {
+      max-height: min(90dvh, 760px);
+      min-height: 0;
+    }
+    .modal-box > form {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .modal-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-foot {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      background: #f8faf8;
+      border-top: 1px solid var(--line-soft);
+      box-shadow: 0 -5px 14px rgba(25, 45, 32, .035);
+    }
+    .modal-foot .btn { min-height: 44px; }
+    @media (max-width: 640px) {
+      .modal-bg { padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); align-items: center; }
+      .modal-box { width: 100%; max-height: 88dvh; border-radius: 18px; }
+      .modal-box > form { min-height: 0; }
+      .modal-content { padding: 18px 16px; }
+      .modal-foot { padding: 12px 16px; }
+      .modal-foot .btn { flex: 1 1 0; }
+    }
+
+    /* Print only the selected customer's ledger as a clean passbook. */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff !important; color: #111 !important; }
+      body * { visibility: hidden !important; }
+      #ledgerView, #ledgerView * { visibility: visible !important; }
+      #ledgerView {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #ledgerView .ledger-nav,
+      #ledgerView #ownerCounterControls,
+      #ledgerView #customerQrPassbookBox,
+      #ledgerView .qr-action-row,
+      #ledgerView button,
+      #ledgerView a { display: none !important; }
+      #ledgerView .profile-box,
+      #ledgerView .panel { box-shadow: none !important; border: 1px solid #d7ddd9 !important; break-inside: avoid; }
+      #ledgerView .profile-box { margin-bottom: 12px !important; padding: 14px !important; }
+      #ledgerView .panel { overflow: visible !important; }
+      #ledgerView .panel-head { background: #f3f6f4 !important; }
+      #ledgerView .tx-row { break-inside: avoid; padding: 10px 12px !important; }
+      #ledgerView .tx-amt { border: 1px solid #ccc !important; background: #fff !important; color: #111 !important; }
+      #previewBanner, #toast { display: none !important; }
+    }
+
+
+    /* Eye-comfort themes: muted warm light palette and low-glare dark palette. */
+    :root {
+      color-scheme: light;
+      --bg-page: #e9eee9;
+      --bg-card: #f3f6f2;
+      --bg-soft: #e3eae3;
+      --bg-hover: #eaf0e9;
+      --ink-main: #26332c;
+      --ink-sub: #526258;
+      --ink-muted: #718076;
+      --line-soft: #d5dfd6;
+      --line-mid: #c2d0c4;
+      --sage: #3b6956;
+      --sage-hover: #2d5344;
+      --sage-soft: #dce9df;
+      --sage-ring: rgba(59, 105, 86, .16);
+      --terracotta-soft: #f4e3df;
+      --leaf-soft: #e0ece3;
+      --amber-soft: #f1eadb;
+      --shadow-gentle: 0 2px 10px rgba(35, 55, 42, .045);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #171e1a;
+      --bg-card: #222c26;
+      --bg-soft: #2a362e;
+      --bg-hover: #2d3a32;
+      --ink-main: #e4ebe5;
+      --ink-sub: #c0ccc2;
+      --ink-muted: #9aa99d;
+      --line-soft: #3a493f;
+      --line-mid: #506154;
+      --sage: #83b69a;
+      --sage-hover: #a0cbb0;
+      --sage-soft: #30483a;
+      --sage-ring: rgba(131, 182, 154, .2);
+      --terracotta: #e58a7b;
+      --terracotta-hover: #f0a195;
+      --terracotta-soft: #482e2b;
+      --terracotta-line: #69423d;
+      --leaf: #8fc6a0;
+      --leaf-hover: #a9d7b6;
+      --leaf-soft: #2d4435;
+      --leaf-line: #45644f;
+      --amber-warm: #e4bd79;
+      --amber-soft: #403827;
+      --amber-line: #66563a;
+      --wa: #5b9c91;
+      --wa-hover: #70b2a6;
+      --shadow-gentle: 0 2px 12px rgba(0, 0, 0, .14);
+      --shadow-float: 0 12px 28px rgba(0, 0, 0, .28);
+      --shadow-modal: 0 22px 48px rgba(0, 0, 0, .42);
+    }
+    html[data-theme="dark"] body { background: var(--bg-page); color: var(--ink-main); }
+    html[data-theme="dark"] .header-card,
+    html[data-theme="dark"] .kpi-card,
+    html[data-theme="dark"] .panel,
+    html[data-theme="dark"] .profile-box,
+    html[data-theme="dark"] .qr-passbook-card,
+    html[data-theme="dark"] .modal-box,
+    html[data-theme="dark"] .search-field,
+    html[data-theme="dark"] .field-input,
+    html[data-theme="dark"] .btn-soft,
+    html[data-theme="dark"] .pill,
+    html[data-theme="dark"] .qr-frame,
+    html[data-theme="dark"] .balance-card,
+    html[data-theme="dark"] .modal-top,
+    html[data-theme="dark"] .modal-foot {
+      background-color: var(--bg-card) !important;
+      color: var(--ink-main);
+      border-color: var(--line-soft);
+    }
+    html[data-theme="dark"] .panel-head,
+    html[data-theme="dark"] .modal-top,
+    html[data-theme="dark"] .modal-foot { background: var(--bg-soft) !important; }
+    html[data-theme="dark"] .field-input,
+    html[data-theme="dark"] .search-field { color: var(--ink-main); }
+    html[data-theme="dark"] .field-input::placeholder,
+    html[data-theme="dark"] .search-field::placeholder { color: var(--ink-muted); }
+    html[data-theme="dark"] .field-label,
+    html[data-theme="dark"] .kpi-label,
+    html[data-theme="dark"] .cust-name,
+    html[data-theme="dark"] .tx-title,
+    html[data-theme="dark"] .panel-heading,
+    html[data-theme="dark"] .shop-title,
+    html[data-theme="dark"] .modal-heading { color: var(--ink-main); }
+    html[data-theme="dark"] .cust-row:hover,
+    html[data-theme="dark"] .blast-row.is-sent { background: var(--bg-hover); }
+    html[data-theme="dark"] .initials { background: var(--sage-soft); color: var(--sage-hover); border-color: var(--line-mid); }
+    html[data-theme="dark"] .pro-badge { background: var(--sage-soft); color: var(--sage-hover); border-color: var(--line-mid); }
+    html[data-theme="dark"] .upi-tag { background: var(--bg-soft); color: var(--ink-sub); border-color: var(--line-soft); }
+    html[data-theme="dark"] .btn-soft:hover { background: var(--bg-hover) !important; }
+    html[data-theme="dark"] .modal-bg { background: rgba(5, 10, 7, .72); }
+    html[data-theme="dark"] .modal-foot { box-shadow: 0 -5px 14px rgba(0,0,0,.12); }
+    html[data-theme="dark"] .sent-toggle-btn,
+    html[data-theme="dark"] .repeat-btn { background: var(--bg-soft); color: var(--ink-main); border-color: var(--line-mid); }
+    html[data-theme="dark"] .qr-caption { color: var(--ink-muted); }
+    html[data-theme="dark"] .toast { background: #e4ebe5; color: #1d2921; }
+    .theme-toggle { min-height: 42px; }
+    .theme-toggle svg { flex: 0 0 auto; }
+    @media (max-width: 640px) {
+      .header-right { grid-template-columns: 1fr 1fr; }
+      .header-right > .theme-toggle { width: 100%; }
+      .header-right > .language-control { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media print {
+      html[data-theme="dark"] body { background: #fff !important; color: #111 !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Customer Live Passbook Dark Top Banner -->
+  <div id="previewBanner" class="preview-banner hidden" role="status" aria-live="polite">
+    <div class="preview-banner-left">
+      <span aria-hidden="true">👁</span>
+      <span>Customer Live Passbook View — Read-Only</span>
+    </div>
+    <button type="button" id="exitPreviewBtn" class="btn btn-sm btn-exit-dark">
+      Exit Preview
+    </button>
+  </div>
+
+  <div class="shell">
+    <!-- ==================== 1. HEADER & DASHBOARD SCREEN ==================== -->
+    <section id="dashboardView">
+      <header class="header-card">
+        <div class="header-info">
+          <div class="brand-mark">KHATALIVE · SIMPLE SHOP MANAGER</div>
+          <div class="title-row">
+            <h1 id="headerShopName" class="shop-title">Rani Fancy, Tiffin &amp; Daily Mart</h1>
+            <span class="pro-badge">Saved on this device</span>
+          </div>
+          <div class="upi-line">
+            <span>UPI ID:</span>
+            <span id="headerShopUpiValue" class="upi-tag">ranimart@okaxis</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" id="openShopSetupBtn" class="btn btn-soft">
+            <span aria-hidden="true">⚙</span>
+            <span>Shop &amp; UPI Setup</span>
+          </button>
+          <button type="button" id="themeToggleBtn" class="btn btn-soft theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+            <svg id="themeToggleIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+            <span id="themeToggleLabel">Dark mode</span>
+          </button>
+          <label class="language-control" for="languageSelect" style="display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;">
+            <span>Language</span>
+            <select id="languageSelect" class="field-input" style="width:auto;min-width:118px;padding:8px 10px;" aria-label="Choose language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="te">తెలుగు</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div class="kpi-grid">
+        <div class="kpi-card pending-kpi">
+          <div class="kpi-label">Total Amount to Collect</div>
+          <div id="totalPendingValue" class="kpi-val-red">₹0</div>
+          <div class="kpi-sub">Total unpaid amount across all customers</div>
+        </div>
+        <div class="kpi-card customers-kpi">
+          <div class="kpi-label">Customers with Pending Amount</div>
+          <div id="activeDueCount" class="kpi-val-dark">0</div>
+          <div class="kpi-sub">Customers who have an unpaid balance</div>
+        </div>
+      </div>
+
+      <!-- WhatsApp Payment Reminders -->
+      <div class="blast-banner">
+        <div>
+          <div class="blast-banner-title">
+            <span>WhatsApp Payment Reminders</span>
+            <span id="blastReadyBadge" class="blast-count-badge">0 due</span>
+          </div>
+          <div class="blast-banner-sub">
+            Send a clear payment summary to customers directly on WhatsApp.
+          </div>
+        </div>
+        <button type="button" id="openBillBlastBtn" class="btn btn-sage">
+          WhatsApp Payment Reminders
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-glyph" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+          <input
+            type="search"
+            id="customerSearchInput"
+            class="search-field"
+            placeholder="Search by customer name or phone number..."
+            aria-label="Search by customer name or phone number"
+          />
+        </div>
+        <button type="button" id="openAddCustomerBtn" class="btn btn-sage">
+          + Add Customer
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-heading">Your Customers</span>
+          <span id="visibleCustomerCount" class="pill">0 customers</span>
+        </div>
+        <div id="customerListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MONTH-END BILL BLAST QUEUE SCREEN ==================== -->
+    <section id="billBlastView" class="hidden">
+      <div class="ledger-nav">
+        <button type="button" id="backFromBlastBtn" class="btn btn-soft">
+          ← Dashboard
+        </button>
+        <span id="blastProgressPill" class="pill">0 / 0 Sent</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-heading">WhatsApp Payment Reminders</div>
+            <div class="kpi-sub" style="margin-top: 2px;">
+              Rapid-fire WhatsApp collection queue for all customers with pending balance &gt; ₹0
+            </div>
+          </div>
+          <span id="blastTotalAmountPill" class="pill" style="color: var(--terracotta); font-weight: 800;">₹0</span>
+        </div>
+        <div id="billBlastListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3 & 4. CUSTOMER LEDGER & LIVE PASSBOOK VIEW ==================== -->
+    <section id="ledgerView" class="hidden">
+      <div class="ledger-nav">
+        <button type="button" id="backFromLedgerBtn" class="btn btn-soft">
+          ← Dashboard
+        </button>
+        <div class="ledger-nav-right">
+          <button type="button" id="printPassbookBtn" class="btn btn-soft" aria-label="Print customer passbook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><path d="M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/><path d="M17 11h.01"/></svg>
+            <span>Print Passbook</span>
+          </button>
+          <button type="button" id="togglePreviewBtn" class="btn btn-soft">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Preview Customer Passbook</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-head">
+          <div class="profile-person">
+            <div id="ledgerAvatar" class="initials">MJ</div>
+            <div>
+              <h2 id="ledgerCustomerName" class="shop-title">Customer Name</h2>
+              <div id="ledgerCustomerPhone" class="cust-phone">+91 98765 43210</div>
+              <div id="ledgerShopMeta" class="upi-line" style="margin-top: 3px;"></div>
+            </div>
+          </div>
+          <div class="balance-card">
+            <div class="kpi-label" style="margin-bottom: 2px;">Net Pending Balance</div>
+            <div id="ledgerNetBalance" class="bal-val bal-due" style="font-size: 1.48rem;">₹0</div>
+            <div id="ledgerBalanceTag" class="bal-tag">Pending Due</div>
+          </div>
+        </div>
+
+        <!-- Owner Counter Buttons (Hidden in Customer Live Passbook Mode) -->
+        <div id="ownerCounterControls">
+          <div class="ledger-actions">
+            <button type="button" id="openGiveUdharBtn" class="btn btn-udhar">
+              + Add Udhar
+            </button>
+            <button type="button" id="openGotPaymentBtn" class="btn btn-jama">
+              ✓ Record Payment
+            </button>
+          </div>
+
+          <div class="wa-row">
+            <div class="wa-note">
+              <span>WhatsApp Statement to</span>
+              <strong id="ledgerWaPhoneText"></strong>
+            </div>
+            <a
+              id="ledgerWhatsAppLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-wa"
+            >
+              Send WhatsApp Statement
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Live Passbook Dynamic UPI QR & "I Have Paid" Card (Shown in Preview Mode) -->
+      <div id="customerQrPassbookBox" class="qr-passbook-card hidden">
+        <div class="qr-frame">
+          <canvas id="upiQrCanvas" width="176" height="176" aria-label="Dynamic UPI Payment QR Code"></canvas>
+          <div class="qr-caption">Scan with any UPI App</div>
+        </div>
+        <div>
+          <div class="qr-details-title">Live Verified Passbook &amp; Pre-Filled UPI QR</div>
+          <div id="qrPassbookSummary" class="qr-details-sub"></div>
+          <div class="qr-action-row">
+            <button type="button" id="copyUpiIdBtn" class="btn btn-soft">
+              📋 Copy UPI ID
+            </button>
+            <button type="button" id="customerPaidBtn" class="btn btn-jama">
+              ✓ I Have Paid This Amount
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-heading">Transaction History</span>
+          <span id="txCountPill" class="pill">0 entries</span>
+        </div>
+        <div id="transactionsListContainer"></div>
+      </div>
+    </section>
+    <p class="kpi-sub" style="text-align:center;margin:18px 0 24px;">Your data is saved in this browser on this device only. Download a backup before changing devices or clearing browser data.</p>
+  </div>
+
+  <!-- ==================== MODAL 1: SHOP & UPI SETUP ==================== -->
+  <div id="shopSetupModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="shopSetupTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="shopSetupTitle" class="modal-heading">⚙ Shop &amp; UPI Setup</h3>
+        <button type="button" class="modal-x" data-close-modal="shopSetupModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="shopSetupForm">
+        <div class="modal-content">
+          <div class="field-group">
+            <label for="shopNameInput" class="field-label">Shop Name</label>
+            <input type="text" id="shopNameInput" class="field-input" required maxlength="80" autocomplete="organization" placeholder="e.g., Rani Fancy, Tiffin & Daily Mart" />
+          </div>
+          <div class="field-group">
+            <label for="shopUpiInput" class="field-label">Shop UPI ID</label>
+            <input type="text" id="shopUpiInput" class="field-input" required maxlength="64" autocapitalize="none" spellcheck="false" placeholder="e.g., ranimart@okaxis" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="quickItemsConfigInput" class="field-label">
+              Custom Quick-Tap Items (one per line, optional @price like "Daily Tiffin @80")
+            </label>
+            <textarea
+              id="quickItemsConfigInput"
+              class="field-input"
+              rows="5"
+              placeholder="Bangles & Clips&#10;Cosmetics&#10;Daily Tiffin @80&#10;Milk 1L @65&#10;Gift Pack"
+            ></textarea>
+          </div>
+          <div class="field-group" style="margin-top:16px;">
+            <div class="field-label">Local data backup</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="exportBackupBtn" class="btn btn-soft">Download Backup</button>
+              <button type="button" id="importBackupBtn" class="btn btn-soft">Restore Backup</button>
+              <input type="file" id="importBackupFile" accept="application/json,.json" class="hidden" />
+            </div>
+            <small class="kpi-sub">Your records stay in this browser. Download a backup before clearing browser data or changing devices.</small>
+          </div>
+          <div id="shopSetupError" class="field-err"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-soft" data-close-modal="shopSetupModal">Cancel</button>
+          <button type="submit" class="btn btn-sage">Save Setup</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD CUSTOMER ==================== -->
+  <div id="addCustomerModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="addCustomerTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="addCustomerTitle" class="modal-heading">+ Add Customer</h3>
+        <button type="button" class="modal-x" data-close-modal="addCustomerModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="addCustomerForm">
+        <div class="modal-content">
+          <div class="field-group">
+            <label for="newCustomerName" class="field-label">Customer Name</label>
+            <input type="text" id="newCustomerName" class="field-input" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g., Suresh Reddy" />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="newCustomerPhone" class="field-label">Mobile Number (10 digits)</label>
+            <input type="tel" id="newCustomerPhone" class="field-input" required inputmode="numeric" autocomplete="tel-national" maxlength="14" pattern="(?:\+91[\s-]?)?[6-9][0-9\s-]{9,12}" placeholder="e.g., 9845011223" aria-describedby="addCustomerError" />
+          </div>
+          <div id="addCustomerError" class="field-err"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-soft" data-close-modal="addCustomerModal">Cancel</button>
+          <button type="submit" class="btn btn-sage">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 5-SECOND ENTRY (UDHAR / JAMA) ==================== -->
+  <div id="txModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="txModalTitle" class="modal-heading">+ Add Udhar</h3>
+        <button type="button" class="modal-x" data-close-modal="txModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="txForm">
+        <div class="modal-content">
+          <div class="field-group">
+            <label for="txAmountInput" class="field-label">Amount (₹)</label>
+            <input
+              type="number"
+              id="txAmountInput"
+              class="field-input"
+              min="0.01"
+              max="10000000"
+              step="0.01"
+              inputmode="decimal"
+              required
+              placeholder="Enter amount in ₹"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="txNoteInput" class="field-label">Item / Note</label>
+            <input
+              type="text"
+              id="txNoteInput"
+              class="field-input"
+              required
+              maxlength="120"
+              placeholder="Tap a quick item below or type note"
+            />
+            <div id="quickChipsBox" class="hidden">
+              <span class="chips-caption">1-Tap Quick Items (fills item &amp; price if configured):</span>
+              <div id="quickChipsContainer" class="chips-wrap"></div>
+            </div>
+          </div>
+          <div id="txFormError" class="field-err"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-soft" data-close-modal="txModal">Cancel</button>
+          <button type="submit" id="txSubmitBtn" class="btn btn-udhar">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+
+      const STORAGE_KEY = "khatalive_pro_v1";
+      const LANGUAGE_KEY = "khatalive_language_v1";
+      const I18N = {
+        en: {},
+        hi: {
+          "Dark mode":"डार्क मोड","Light mode":"लाइट मोड",
+          "Language":"भाषा","Customer Live Passbook View — Read-Only":"ग्राहक की लाइव पासबुक — केवल देखने के लिए","Exit Preview":"प्रीव्यू बंद करें",
+          "KhataLive · Smart Udhar, Daily Pocket-Book & 1-Tap Bill Blast":"खातालाइव · उधार, दैनिक खाता और एक टैप में बिल",
+          "Saved on this device":"इस डिवाइस में सेव है","UPI ID:":"UPI ID:","WhatsApp Payment Reminders":"महीने के अंत में बिल भेजें",
+          "0 due":"0 बकाया","Rapid-fire WhatsApp collection queue for all customers with pending balance > ₹0":"₹0 से अधिक बकाया वाले सभी ग्राहकों को WhatsApp बिल भेजें",
+          "Net Pending Balance":"कुल बकाया राशि","Customer Name":"ग्राहक का नाम","0 entries":"0 एंट्री",
+          "Your records stay in this browser. Download a backup before clearing browser data or changing devices.":"आपका डेटा इसी ब्राउज़र में रहता है। ब्राउज़र डेटा हटाने या डिवाइस बदलने से पहले बैकअप डाउनलोड करें।",
+          "Your data is saved in this browser on this device only. Download a backup before changing devices or clearing browser data.":"आपका डेटा केवल इसी डिवाइस के ब्राउज़र में सेव है। डिवाइस बदलने या ब्राउज़र डेटा हटाने से पहले बैकअप डाउनलोड करें।",
+          "Local data backup":"स्थानीय डेटा बैकअप","Download Backup":"बैकअप डाउनलोड करें","Restore Backup":"बैकअप रीस्टोर करें","Shop & UPI Setup":"दुकान और UPI सेटअप","Total Amount to Collect":"वसूल करने की कुल राशि",
+          "Total unpaid amount across all customers":"सभी ग्राहकों की कुल बाकी राशि","Customers with Pending Amount":"बकाया वाले ग्राहक",
+          "Customers who have an unpaid balance":"जिन ग्राहकों का बकाया ₹0 से अधिक है","WhatsApp Payment Reminders":"WhatsApp भुगतान रिमाइंडर",
+          "Send a clear payment summary to customers directly on WhatsApp.":"ग्राहकों को WhatsApp पर भुगतान का साफ़ विवरण भेजें।",
+          "Search by customer name or phone number...":"ग्राहक का नाम या मोबाइल नंबर खोजें...","Search by customer name or phone number":"ग्राहक का नाम या मोबाइल नंबर खोजें",
+          "+ Add Customer":"+ ग्राहक जोड़ें","Your Customers":"आपके ग्राहक","Dashboard":"डैशबोर्ड",
+          "Preview Customer Passbook":"ग्राहक की पासबुक देखें","Print Passbook":"पासबुक प्रिंट करें","+ Add Udhar":"+ उधार / सामान जोड़ें","✓ Record Payment":"✓ भुगतान मिला (जमा)",
+          "WhatsApp Statement to":"WhatsApp स्टेटमेंट भेजें","Send WhatsApp Statement":"WhatsApp पर स्टेटमेंट भेजें",
+          "Scan with any UPI App":"किसी भी UPI ऐप से स्कैन करें","Live Verified Passbook & Pre-Filled UPI QR":"लाइव पासबुक और UPI QR",
+          "📋 Copy UPI ID":"📋 UPI ID कॉपी करें","✓ I Have Paid This Amount":"✓ मैंने भुगतान कर दिया",
+          "Transaction History":"लेन-देन का विवरण","⚙ Shop & UPI Setup":"⚙ दुकान और UPI सेटअप","Shop Name":"दुकान का नाम",
+          "Shop UPI ID":"दुकान की UPI ID","Custom Quick-Tap Items (one per line, optional @price like \"Daily Tiffin @80\")":"क्विक आइटम (हर लाइन में एक, कीमत के लिए @price लिखें)",
+          "Cancel":"रद्द करें","Save Setup":"सेटिंग सेव करें","+ Add Customer":"+ ग्राहक जोड़ें","Customer Name":"ग्राहक का नाम",
+          "Mobile Number (10 digits)":"मोबाइल नंबर (10 अंक)","Save Customer":"ग्राहक सेव करें","+ Add Udhar":"+ उधार / सामान जोड़ें",
+          "Amount (₹)":"राशि (₹)","Item / Note":"सामान / विवरण","1-Tap Quick Items (fills item & price if configured):":"क्विक आइटम (चुनने पर नाम और कीमत भरें):",
+          "Save Entry":"एंट्री सेव करें","Save Udhar Entry":"उधार सेव करें","Save Jama Payment":"जमा भुगतान सेव करें",
+          "Pending Due":"बकाया","Cleared":"पूरा भुगतान","Advance":"अग्रिम","No entries yet":"अभी कोई एंट्री नहीं",
+          "No passbook entries yet for this customer.":"इस ग्राहक की पासबुक में अभी कोई एंट्री नहीं है।",
+          "All caught up! No customers currently have a pending balance above ₹0.":"सबका हिसाब पूरा है। अभी किसी ग्राहक का बकाया नहीं है।",
+          "Approve Payment":"भुगतान मंजूर करें","Pending Verification":"सत्यापन बाकी","Payment approved & locked in passbook":"भुगतान मंजूर करके पासबुक में सेव किया गया",
+          "Payment alert sent to shopkeeper for verification":"भुगतान की सूचना दुकान मालिक को भेजी गई है। सत्यापन बाकी है।",
+          "No pending balance due":"कोई बकाया राशि नहीं है","UPI ID copied":"UPI ID कॉपी हो गई",
+          "Enter a shop name between 2 and 80 characters.":"दुकान का नाम 2 से 80 अक्षरों के बीच दर्ज करें।",
+          "Enter a valid UPI ID, for example shopname@okaxis.":"सही UPI ID दर्ज करें, जैसे shopname@okaxis।",
+          "Use up to 30 quick items; each item must be 60 characters or fewer.":"अधिकतम 30 आइटम जोड़ें; हर नाम 60 अक्षरों तक होना चाहिए।",
+          "Enter a customer name between 2 and 80 characters.":"ग्राहक का नाम 2 से 80 अक्षरों के बीच दर्ज करें।",
+          "Enter a valid Indian mobile number starting with 6, 7, 8 or 9.":"सही भारतीय मोबाइल नंबर दर्ज करें जो 6, 7, 8 या 9 से शुरू हो।",
+          "A customer with this mobile number already exists.":"इस मोबाइल नंबर का ग्राहक पहले से मौजूद है।",
+          "Enter an amount greater than ₹0, up to ₹1,00,00,000, with at most 2 decimal places.":"₹0 से अधिक और ₹1,00,00,000 तक की राशि दर्ज करें (अधिकतम 2 दशमलव)।",
+          "Enter an item or note (1–120 characters).":"सामान या विवरण दर्ज करें (1–120 अक्षर)।"
+        },
+        te: {
+          "Dark mode":"డార్క్ మోడ్","Light mode":"లైట్ మోడ్",
+          "Language":"భాష","Customer Live Passbook View — Read-Only":"కస్టమర్ లైవ్ పాస్‌బుక్ — చూడటానికి మాత్రమే","Exit Preview":"ప్రివ్యూ నుంచి బయటకు",
+          "KhataLive · Smart Udhar, Daily Pocket-Book & 1-Tap Bill Blast":"ఖాతాలైవ్ · బాకీ ఖాతా, రోజువారీ లెడ్జర్ & ఒక్క ట్యాప్‌లో బిల్",
+          "Saved on this device":"ఈ డివైస్‌లో సేవ్ అవుతుంది","UPI ID:":"UPI ID:","WhatsApp Payment Reminders":"నెలాఖరు బిల్ పంపండి",
+          "0 due":"0 బాకీ","Rapid-fire WhatsApp collection queue for all customers with pending balance > ₹0":"₹0 కంటే ఎక్కువ బాకీ ఉన్న కస్టమర్లకు WhatsApp బిల్లులు పంపండి",
+          "Net Pending Balance":"మొత్తం బాకీ","Customer Name":"కస్టమర్ పేరు","0 entries":"0 ఎంట్రీలు",
+          "Your records stay in this browser. Download a backup before clearing browser data or changing devices.":"మీ డేటా ఈ బ్రౌజర్‌లోనే ఉంటుంది. బ్రౌజర్ డేటా తొలగించే ముందు లేదా డివైస్ మార్చే ముందు బ్యాకప్ డౌన్‌లోడ్ చేయండి.",
+          "Your data is saved in this browser on this device only. Download a backup before changing devices or clearing browser data.":"మీ డేటా ఈ డివైస్ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతుంది. డివైస్ మార్చే ముందు లేదా బ్రౌజర్ డేటా తొలగించే ముందు బ్యాకప్ డౌన్‌లోడ్ చేయండి.",
+          "Local data backup":"లోకల్ డేటా బ్యాకప్","Download Backup":"బ్యాకప్ డౌన్‌లోడ్","Restore Backup":"బ్యాకప్ రీస్టోర్","Shop & UPI Setup":"షాప్ & UPI సెటప్","Total Amount to Collect":"వసూలు చేయాల్సిన మొత్తం",
+          "Total unpaid amount across all customers":"అన్ని కస్టమర్ల బాకీ మొత్తం","Customers with Pending Amount":"బాకీ ఉన్న కస్టమర్లు",
+          "Customers who have an unpaid balance":"₹0 కంటే ఎక్కువ బాకీ ఉన్న కస్టమర్లు","WhatsApp Payment Reminders":"నెలాఖరు బిల్ పంపండి",
+          "Send a clear payment summary to customers directly on WhatsApp.":"కస్టమర్లకు WhatsAppలో చెల్లింపు వివరాలను పంపండి.",
+          "Search by customer name or phone number...":"కస్టమర్ పేరు లేదా ఫోన్ నంబర్ వెతకండి...","Search by customer name or phone number":"కస్టమర్ పేరు లేదా ఫోన్ నంబర్ వెతకండి",
+          "+ Add Customer":"+ కస్టమర్‌ను జోడించండి","Your Customers":"మీ కస్టమర్లు","Dashboard":"డ్యాష్‌బోర్డ్",
+          "Preview Customer Passbook":"కస్టమర్ పాస్‌బుక్ చూడండి","Print Passbook":"పాస్‌బుక్ ప్రింట్ చేయండి","+ Add Udhar":"+ బాకీ / వస్తువు నమోదు","✓ Record Payment":"✓ చెల్లింపు అందింది (జమ)",
+          "WhatsApp Statement to":"WhatsApp స్టేట్‌మెంట్","Send WhatsApp Statement":"WhatsAppలో స్టేట్‌మెంట్ పంపండి",
+          "Scan with any UPI App":"ఏదైనా UPI యాప్‌తో స్కాన్ చేయండి","Live Verified Passbook & Pre-Filled UPI QR":"లైవ్ పాస్‌బుక్ & UPI QR",
+          "📋 Copy UPI ID":"📋 UPI ID కాపీ","✓ I Have Paid This Amount":"✓ నేను ఈ మొత్తాన్ని చెల్లించాను",
+          "Transaction History":"లావాదేవీల వివరాలు","⚙ Shop & UPI Setup":"⚙ షాప్ & UPI సెటప్","Shop Name":"షాప్ పేరు",
+          "Shop UPI ID":"షాప్ UPI ID","Custom Quick-Tap Items (one per line, optional @price like \"Daily Tiffin @80\")":"త్వరిత వస్తువులు (ప్రతి లైన్‌లో ఒకటి; ధరకు @price)",
+          "Cancel":"రద్దు","Save Setup":"సెటప్ సేవ్ చేయండి","Customer Name":"కస్టమర్ పేరు",
+          "Mobile Number (10 digits)":"మొబైల్ నంబర్ (10 అంకెలు)","Save Customer":"కస్టమర్‌ను సేవ్ చేయండి",
+          "Amount (₹)":"మొత్తం (₹)","Item / Note":"వస్తువు / వివరాలు","1-Tap Quick Items (fills item & price if configured):":"త్వరిత వస్తువులు (ఎంచుకుంటే పేరు, ధర నిండుతాయి):",
+          "Save Entry":"ఎంట్రీ సేవ్ చేయండి","Save Udhar Entry":"బాకీ సేవ్ చేయండి","Save Jama Payment":"చెల్లింపు సేవ్ చేయండి",
+          "Pending Due":"బాకీ ఉంది","Cleared":"క్లియర్ అయింది","Advance":"అడ్వాన్స్","No entries yet":"ఇంకా ఎంట్రీలు లేవు",
+          "No passbook entries yet for this customer.":"ఈ కస్టమర్‌కు ఇంకా పాస్‌బుక్ ఎంట్రీలు లేవు.",
+          "All caught up! No customers currently have a pending balance above ₹0.":"అన్నీ క్లియర్. ప్రస్తుతం ఎవరికీ బాకీ లేదు.",
+          "Approve Payment":"చెల్లింపును ఆమోదించండి","Pending Verification":"ధృవీకరణ పెండింగ్‌లో ఉంది","Payment approved & locked in passbook":"చెల్లింపు ఆమోదించి పాస్‌బుక్‌లో సేవ్ చేశాం",
+          "Payment alert sent to shopkeeper for verification":"చెల్లింపు సమాచారం షాప్ యజమానికి పంపబడింది. ధృవీకరణ పెండింగ్‌లో ఉంది.",
+          "No pending balance due":"బాకీ మొత్తం లేదు",
+          "Enter a shop name between 2 and 80 characters.":"షాప్ పేరు 2 నుంచి 80 అక్షరాల మధ్య ఉండాలి.",
+          "Enter a valid UPI ID, for example shopname@okaxis.":"సరైన UPI ID ఇవ్వండి. ఉదా: shopname@okaxis.",
+          "Use up to 30 quick items; each item must be 60 characters or fewer.":"గరిష్ఠంగా 30 వస్తువులు; ఒక్కో పేరు 60 అక్షరాల్లోపు ఉండాలి.",
+          "Enter a customer name between 2 and 80 characters.":"కస్టమర్ పేరు 2 నుంచి 80 అక్షరాల మధ్య ఉండాలి.",
+          "Enter a valid Indian mobile number starting with 6, 7, 8 or 9.":"6, 7, 8 లేదా 9తో మొదలయ్యే సరైన భారతీయ మొబైల్ నంబర్ ఇవ్వండి.",
+          "A customer with this mobile number already exists.":"ఈ మొబైల్ నంబర్‌తో కస్టమర్ ఇప్పటికే ఉన్నారు.",
+          "Enter an amount greater than ₹0, up to ₹1,00,00,000, with at most 2 decimal places.":"₹0 కంటే ఎక్కువ, ₹1,00,00,000 లోపు మొత్తాన్ని ఇవ్వండి (గరిష్ఠంగా 2 దశాంశాలు).",
+          "Enter an item or note (1–120 characters).":"వస్తువు లేదా వివరాలు ఇవ్వండి (1–120 అక్షరాలు)."
+        }
+      };
+      const THEME_KEY = "khatalive_theme_v1";
+      function applyTheme(theme) {
+        const selected = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", selected);
+        try { localStorage.setItem(THEME_KEY, selected); } catch (_) {}
+        const button = document.getElementById("themeToggleBtn");
+        const label = document.getElementById("themeToggleLabel");
+        const icon = document.getElementById("themeToggleIcon");
+        if (button && label && icon) {
+          const nextLabel = selected === "dark" ? "Light mode" : "Dark mode";
+          label.textContent = (typeof tr === "function") ? tr(nextLabel) : nextLabel;
+          button.setAttribute("aria-label", selected === "dark" ? "Switch to light mode" : "Switch to dark mode");
+          icon.innerHTML = selected === "dark"
+            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+            : '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>';
+        }
+      }
+      let currentTheme = "light";
+      try { currentTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (_) {}
+      document.documentElement.setAttribute("data-theme", currentTheme);
+
+      let currentLanguage = (() => {
+        try { return ["en","hi","te"].includes(localStorage.getItem(LANGUAGE_KEY)) ? localStorage.getItem(LANGUAGE_KEY) : "en"; }
+        catch (_) { return "en"; }
+      })();
+      function tr(message) { return (I18N[currentLanguage] && I18N[currentLanguage][message]) || message; }
+      function translatePage(root = document.body) {
+        const dict = I18N[currentLanguage] || {};
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          const original = node.nodeValue.trim();
+          if (dict[original]) node.nodeValue = node.nodeValue.replace(original, dict[original]);
+        });
+        root.querySelectorAll("input[placeholder],textarea[placeholder],[aria-label]").forEach(el => {
+          ["placeholder","aria-label"].forEach(attr => {
+            const val = el.getAttribute(attr);
+            if (val && dict[val]) el.setAttribute(attr, dict[val]);
+          });
+        });
+        document.documentElement.lang = currentLanguage === "hi" ? "hi" : currentLanguage === "te" ? "te" : "en";
+      }
+      const languageObserver = new MutationObserver(records => {
+        if (currentLanguage === "en") return;
+        records.forEach(record => {
+          record.addedNodes && record.addedNodes.forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const key = node.nodeValue.trim();
+              if (I18N[currentLanguage][key]) node.nodeValue = node.nodeValue.replace(key, I18N[currentLanguage][key]);
+            } else if (node.nodeType === Node.ELEMENT_NODE) translatePage(node);
+          });
+        });
+      });
+      function setLanguage(language) {
+        currentLanguage = ["en","hi","te"].includes(language) ? language : "en";
+        try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch (_) {}
+        document.getElementById("languageSelect").value = currentLanguage;
+        // Restore the canonical English UI by reloading, then apply the selected language.
+        location.reload();
+      }
+
+
+      const DEFAULT_QUICK_ITEMS = [
+        { label: "Bangles & Clips", price: 140 },
+        { label: "Cosmetics", price: 250 },
+        { label: "Daily Tiffin ₹80", price: 80 },
+        { label: "Milk 1L ₹65", price: 65 },
+        { label: "Gift Pack", price: 350 }
+      ];
+
+      function createDefaultState() {
+        const now = Date.now();
+        const hr = 3600 * 1000;
+        return {
+          shop: {
+            name: "Rani Fancy, Tiffin & Daily Mart",
+            upiId: "ranimart@okaxis",
+            quickItems: DEFAULT_QUICK_ITEMS.slice()
+          },
+          blastSentIds: [],
+          customers: [
+            {
+              id: "cust_meera_1",
+              name: "Meera Joshi",
+              phone: "9876543210",
+              transactions: [
+                {
+                  id: "tx_101",
+                  type: "credit",
+                  amount: 80,
+                  note: "Daily Tiffin ₹80",
+                  timestamp: now - 3 * 24 * hr,
+                  locked: true
+                },
+                {
+                  id: "tx_102",
+                  type: "credit",
+                  amount: 390,
+                  note: "Bangles & Clips + Cosmetics",
+                  timestamp: now - 2 * 24 * hr,
+                  locked: true
+                },
+                {
+                  id: "tx_103",
+                  type: "payment",
+                  amount: 150,
+                  note: "Cash paid at counter",
+                  timestamp: now - 18 * hr,
+                  locked: true
+                }
+              ]
+            },
+            {
+              id: "cust_ravi_2",
+              name: "Ravi Verma",
+              phone: "9900112233",
+              transactions: [
+                {
+                  id: "tx_201",
+                  type: "credit",
+                  amount: 65,
+                  note: "Milk 1L ₹65",
+                  timestamp: now - 2 * 24 * hr,
+                  locked: true
+                },
+                {
+                  id: "tx_202",
+                  type: "credit",
+                  amount: 350,
+                  note: "Gift Pack for birthday",
+                  timestamp: now - 6 * hr,
+                  locked: true
+                }
+              ]
+            },
+            {
+              id: "cust_kavita_3",
+              name: "Kavita Rao",
+              phone: "9822334455",
+              transactions: [
+                {
+                  id: "tx_301",
+                  type: "credit",
+                  amount: 240,
+                  note: "Daily Tiffin ₹80 (3 days)",
+                  timestamp: now - 4 * 24 * hr,
+                  locked: true
+                },
+                {
+                  id: "tx_302",
+                  type: "payment",
+                  amount: 240,
+                  note: "UPI settled in full",
+                  timestamp: now - 1 * 24 * hr,
+                  locked: true
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let currentScreen = "dashboard"; // "dashboard" | "blast" | "ledger"
+      let selectedCustomerId = null;
+      let isCustomerPreviewMode = false;
+      let activeTxType = "credit";
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const init = createDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+            return init;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.shop || !Array.isArray(parsed.customers)) {
+            const fallback = createDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+            return fallback;
+          }
+          if (!Array.isArray(parsed.shop.quickItems) || parsed.shop.quickItems.length === 0) {
+            parsed.shop.quickItems = DEFAULT_QUICK_ITEMS.slice();
+          }
+          if (!Array.isArray(parsed.blastSentIds)) parsed.blastSentIds = [];
+          parsed.shop.name = String(parsed.shop.name || "My Shop").slice(0, 80);
+          parsed.shop.upiId = String(parsed.shop.upiId || "").toLowerCase();
+          parsed.customers = parsed.customers.filter(c => c && c.id && c.name && /^\d{10}$/.test(String(c.phone)) && Array.isArray(c.transactions));
+          parsed.customers.forEach(c => {
+            c.name = String(c.name).slice(0, 80);
+            c.transactions = c.transactions.filter(tx => tx && ["credit","payment"].includes(tx.type) &&
+              Number.isFinite(Number(tx.amount)) && Number(tx.amount) > 0 && Number(tx.amount) <= 10000000)
+              .map(tx => ({...tx, note: String(tx.note || "").slice(0, 120), timestamp: Number(tx.timestamp) || Date.now()}));
+          });
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast("Could not save to localStorage");
+        }
+      }
+
+
+      function setFieldError(inputId, errorElement, message) {
+        const input = document.getElementById(inputId);
+        if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); }
+        errorElement.textContent = message;
+      }
+      function clearInvalidFields(ids) {
+        ids.forEach(id => {
+          const input = document.getElementById(id);
+          if (input) input.removeAttribute("aria-invalid");
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, 2500);
+      }
+
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        const absVal = Math.abs(val);
+        const formatted = absVal.toLocaleString("en-IN", {
+          maximumFractionDigits: Number.isInteger(absVal) ? 0 : 2
+        });
+        return (val < 0 ? "-₹" : "₹") + formatted;
+      }
+
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        });
+      }
+
+      function getInitials(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "CU";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function getCustomerBalance(customer) {
+        if (!customer || !Array.isArray(customer.transactions)) return 0;
+        return customer.transactions.reduce((sum, tx) => {
+          if (tx.pendingVerification) return sum;
+          const amt = Number(tx.amount) || 0;
+          return tx.type === "credit" ? sum + amt : sum - amt;
+        }, 0);
+      }
+
+      function getSortedTransactions(customer) {
+        if (!customer || !Array.isArray(customer.transactions)) return [];
+        return [...customer.transactions].sort((a, b) => b.timestamp - a.timestamp);
+      }
+
+      function getLastItemNote(customer) {
+        const sorted = getSortedTransactions(customer);
+        if (sorted.length === 0) return "No entries yet";
+        const latest = sorted[0];
+        return (latest.type === "credit" ? "Item: " : "Jama: ") + latest.note;
+      }
+
+      function getCustomerById(id) {
+        return state.customers.find((c) => c.id === id) || null;
+      }
+
+      // ==================== PURE JS QR CODE RENDERER (ISO/IEC 18004 BYTE MODE) ====================
+      function computeFormatBits(eccLevelCode, maskPattern) {
+        // eccLevelCode: L = 0b01 (1); maskPattern: 0..7
+        const data = ((eccLevelCode & 3) << 3) | (maskPattern & 7);
+        let rem = data << 10;
+        const poly = 0x537; // x^10 + x^8 + x^5 + x^4 + x^2 + x + 1
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >>> i) & 1) {
+            rem ^= poly << (i - 10);
+          }
+        }
+        const unmasked = ((data << 10) | rem) & 0x7fff;
+        const masked = unmasked ^ 0x5412;
+        const out = [];
+        for (let bit = 14; bit >= 0; bit--) {
+          out.push(((masked >>> bit) & 1) === 1);
+        }
+        return out;
+      }
+
+      function renderQrToCanvas(canvas, text) {
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const size = canvas.width;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        const matrix = buildQrMatrix(String(text || ""));
+        const count = matrix.length;
+        const quietZone = 3;
+        const totalCells = count + quietZone * 2;
+        const cellSize = Math.floor(size / totalCells);
+        const offset = Math.floor((size - cellSize * totalCells) / 2);
+
+        ctx.fillStyle = "#18181b";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect(
+                offset + (c + quietZone) * cellSize,
+                offset + (r + quietZone) * cellSize,
+                cellSize,
+                cellSize
+              );
+            }
+          }
+        }
+      }
+
+      function buildQrMatrix(payload) {
+        const dataBytes = utf8Bytes(payload);
+        // Version 4 (33x33, 80 data codewords, 20 EC codewords) or Version 6 (41x41, 136 data, 36 EC)
+        const version = dataBytes.length <= 64 ? 4 : dataBytes.length <= 108 ? 6 : 8;
+        const n = version * 4 + 17;
+        const grid = Array.from({ length: n }, () => Array(n).fill(null));
+        const reserved = Array.from({ length: n }, () => Array(n).fill(false));
+
+        function placeFinder(row, col) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = row + r;
+              const cc = col + c;
+              if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inBox && (isBorder || isCenter);
+              reserved[rr][cc] = true;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, n - 7);
+        placeFinder(n - 7, 0);
+
+        for (let i = 8; i < n - 8; i++) {
+          const bit = i % 2 === 0;
+          if (!reserved[6][i]) {
+            grid[6][i] = bit;
+            reserved[6][i] = true;
+          }
+          if (!reserved[i][6]) {
+            grid[i][6] = bit;
+            reserved[i][6] = true;
+          }
+        }
+
+        if (version >= 2) {
+          const alignPos = version === 4 ? 26 : version === 6 ? 34 : 38;
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const rr = alignPos + r;
+              const cc = alignPos + c;
+              if (!reserved[rr][cc]) {
+                const isEdge = Math.abs(r) === 2 || Math.abs(c) === 2;
+                const isMid = r === 0 && c === 0;
+                grid[rr][cc] = isEdge || isMid;
+                reserved[rr][cc] = true;
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i < n) {
+            reserved[8][i] = true;
+            reserved[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          reserved[8][n - 1 - i] = true;
+          reserved[n - 1 - i][8] = true;
+        }
+        grid[n - 8][8] = true;
+        reserved[n - 8][8] = true;
+
+        const bits = [];
+        function pushBits(val, len) {
+          for (let b = len - 1; b >= 0; b--) {
+            bits.push(((val >>> b) & 1) === 1);
+          }
+        }
+
+        const capByVer = { 4: 80, 6: 136, 8: 192 };
+        const totalDataBytes = capByVer[version] || 80;
+        const maxPayloadBytes = totalDataBytes - 3;
+        const sliceBytes = dataBytes.slice(0, maxPayloadBytes);
+
+        pushBits(0b0100, 4);
+        pushBits(sliceBytes.length, version < 10 ? 8 : 16);
+        sliceBytes.forEach((byte) => pushBits(byte, 8));
+
+        const maxBits = totalDataBytes * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(false);
+        while (bits.length % 8 !== 0) bits.push(false);
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (bits.length < maxBits) {
+          pushBits(padBytes[padIdx % 2], 8);
+          padIdx++;
+        }
+
+        const dataCodewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let cw = 0;
+          for (let j = 0; j < 8; j++) {
+            cw = (cw << 1) | (bits[i + j] ? 1 : 0);
+          }
+          dataCodewords.push(cw);
+        }
+
+        const ecCount = version === 4 ? 20 : version === 6 ? 36 : 48;
+        const parity = computeReedSolomonParity(dataCodewords, ecCount);
+        const fullStream = dataCodewords.concat(parity);
+
+        const streamBits = [];
+        fullStream.forEach((cw) => {
+          for (let b = 7; b >= 0; b--) {
+            streamBits.push(((cw >>> b) & 1) === 1);
+          }
+        });
+
+        const maskPattern = 0;
+        let bitCursor = 0;
+        let upward = true;
+        for (let col = n - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let step = 0; step < n; step++) {
+            const row = upward ? n - 1 - step : step;
+            for (let cOffset = 0; cOffset < 2; cOffset++) {
+              const cc = col - cOffset;
+              if (!reserved[row][cc]) {
+                const rawBit = bitCursor < streamBits.length ? streamBits[bitCursor] : false;
+                bitCursor++;
+                const maskBit = (row + cc) % 2 === 0;
+                grid[row][cc] = maskBit ? !rawBit : rawBit;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const formatBits = computeFormatBits(1, maskPattern); // ECC L (1), Mask 0
+        const topRowCols = [0, 1, 2, 3, 4, 5, 7, 8];
+        for (let i = 0; i < 8; i++) grid[8][topRowCols[i]] = formatBits[i];
+        const leftColRows = [7, 5, 4, 3, 2, 1, 0];
+        for (let i = 0; i < 7; i++) grid[leftColRows[i]][8] = formatBits[8 + i];
+        for (let i = 0; i < 7; i++) grid[n - 1 - i][8] = formatBits[i];
+        for (let i = 0; i < 8; i++) grid[8][n - 8 + i] = formatBits[7 + i];
+
+        return grid;
+      }
+
+      function utf8Bytes(str) {
+        const arr = [];
+        for (let i = 0; i < str.length; i++) {
+          let code = str.charCodeAt(i);
+          if (code < 0x80) arr.push(code);
+          else if (code < 0x800) {
+            arr.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else {
+            arr.push(
+              0xe0 | (code >> 12),
+              0x80 | ((code >> 6) & 0x3f),
+              0x80 | (code & 0x3f)
+            );
+          }
+        }
+        return arr;
+      }
+
+      function computeReedSolomonParity(msg, symCount) {
+        const exp = new Array(512);
+        const log = new Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          exp[i] = x;
+          log[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+
+        function mul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return exp[(log[a] + log[b]) % 255];
+        }
+
+        let gen = [1];
+        for (let i = 0; i < symCount; i++) {
+          const factor = [1, exp[i]];
+          const next = new Array(gen.length + factor.length - 1).fill(0);
+          for (let aIdx = 0; aIdx < gen.length; aIdx++) {
+            for (let bIdx = 0; bIdx < factor.length; bIdx++) {
+              next[aIdx + bIdx] ^= mul(gen[aIdx], factor[bIdx]);
+            }
+          }
+          gen = next;
+        }
+
+        const reg = new Array(symCount).fill(0);
+        for (let i = 0; i < msg.length; i++) {
+          const factor = msg[i] ^ reg[0];
+          reg.shift();
+          reg.push(0);
+          for (let j = 0; j < symCount; j++) {
+            reg[j] ^= mul(gen[j + 1], factor);
+          }
+        }
+        return reg;
+      }
+
+      // ==================== SCREEN NAVIGATION ====================
+      function showScreen(screenName) {
+        currentScreen = screenName;
+        if (screenName !== "ledger") {
+          isCustomerPreviewMode = false;
+          document.getElementById("previewBanner").classList.add("hidden");
+        }
+        document.getElementById("dashboardView").classList.toggle("hidden", screenName !== "dashboard");
+        document.getElementById("billBlastView").classList.toggle("hidden", screenName !== "blast");
+        document.getElementById("ledgerView").classList.toggle("hidden", screenName !== "ledger");
+
+        if (screenName === "dashboard") renderDashboard();
+        if (screenName === "blast") renderBillBlastQueue();
+        if (screenName === "ledger") renderLedgerView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ==================== 1. RENDER DASHBOARD ====================
+      function renderDashboard() {
+        document.getElementById("headerShopName").textContent = state.shop.name;
+        document.getElementById("headerShopUpiValue").textContent = state.shop.upiId;
+
+        let totalPending = 0;
+        let activeDueCount = 0;
+
+        state.customers.forEach((c) => {
+          const bal = getCustomerBalance(c);
+          if (bal > 0) {
+            totalPending += bal;
+            activeDueCount += 1;
+          }
+        });
+
+        document.getElementById("totalPendingValue").textContent = formatINR(totalPending);
+        document.getElementById("activeDueCount").textContent = String(activeDueCount);
+        document.getElementById("blastReadyBadge").textContent =
+          activeDueCount === 1 ? "1 customer due" : activeDueCount + " customers due";
+
+        const query = document.getElementById("customerSearchInput").value.trim().toLowerCase();
+        const filtered = state.customers.filter((c) => {
+          if (!query) return true;
+          const nameHit = c.name.toLowerCase().includes(query);
+          const digits = query.replace(/\D/g, "");
+          const phoneHit =
+            c.phone.toLowerCase().includes(query) ||
+            (digits.length > 0 && c.phone.includes(digits));
+          return nameHit || phoneHit;
+        });
+
+        document.getElementById("visibleCustomerCount").textContent =
+          filtered.length === 1 ? "1 customer" : filtered.length + " customers";
+
+        const listEl = document.getElementById("customerListContainer");
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="empty-msg">No matching customers found. Try another search or tap "+ Add Customer".</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((c) => {
+            const bal = getCustomerBalance(c);
+            const balClass = bal > 0 ? "bal-due" : "bal-clear";
+            const statusTag = bal > 0 ? "Due" : bal === 0 ? "Cleared" : "Advance";
+            const sortedTx = getSortedTransactions(c);
+            const lastCreditTx = sortedTx.find((tx) => tx.type === "credit");
+            const canRepeat = Boolean(lastCreditTx);
+
+            return `
+              <div class="cust-row" data-customer-id="${escapeAttr(c.id)}">
+                <div class="cust-main-click" role="button" tabindex="0">
+                  <div class="initials">${escapeHtml(getInitials(c.name))}</div>
+                  <div class="cust-meta">
+                    <div class="cust-name-row">
+                      <span class="cust-name">${escapeHtml(c.name)}</span>
+                      <span class="cust-phone">+91 ${escapeHtml(c.phone)}</span>
+                    </div>
+                    <div class="cust-note">${escapeHtml(getLastItemNote(c))}</div>
+                  </div>
+                </div>
+                <div class="cust-side">
+                  ${
+                    canRepeat
+                      ? `<button type="button" class="repeat-btn" data-repeat-id="${escapeAttr(c.id)}" title="1-Tap Repeat Last: ${escapeAttr(lastCreditTx.note)} (${formatINR(lastCreditTx.amount)})">↻ Repeat Last</button>`
+                      : ""
+                  }
+                  <div class="bal-block" role="button" tabindex="0">
+                    <div class="bal-val ${balClass}">${formatINR(bal)}</div>
+                    <div class="bal-tag">${statusTag}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".cust-row").forEach((row) => {
+          const cid = row.getAttribute("data-customer-id");
+          row.querySelectorAll(".cust-main-click, .bal-block").forEach((el) => {
+            el.addEventListener("click", () => {
+              selectedCustomerId = cid;
+              showScreen("ledger");
+            });
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectedCustomerId = cid;
+                showScreen("ledger");
+              }
+            });
+          });
+
+          const repeatBtn = row.querySelector("[data-repeat-id]");
+          if (repeatBtn) {
+            repeatBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              repeatLastTransaction(cid);
+            });
+          }
+        });
+      }
+
+      function repeatLastTransaction(customerId) {
+        const cust = getCustomerById(customerId);
+        if (!cust) return;
+        const lastCredit = getSortedTransactions(cust).find((tx) => tx.type === "credit");
+        if (!lastCredit) return;
+
+        cust.transactions.push({
+          id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          type: "credit",
+          amount: Number(lastCredit.amount),
+          note: lastCredit.note,
+          timestamp: Date.now(),
+          locked: true
+        });
+        saveState();
+        renderDashboard();
+        showToast(`Repeated "${lastCredit.note}" (${formatINR(lastCredit.amount)}) for ${cust.name}`);
+      }
+
+      // ==================== 2. RENDER MONTH-END BILL BLAST QUEUE ====================
+      function renderBillBlastQueue() {
+        const dueCustomers = state.customers.filter((c) => getCustomerBalance(c) > 0);
+        const totalDue = dueCustomers.reduce((sum, c) => sum + getCustomerBalance(c), 0);
+        const sentCount = dueCustomers.filter((c) => state.blastSentIds.includes(c.id)).length;
+
+        document.getElementById("blastProgressPill").textContent =
+          `${sentCount} / ${dueCustomers.length} Sent`;
+        document.getElementById("blastTotalAmountPill").textContent = formatINR(totalDue);
+
+        const container = document.getElementById("billBlastListContainer");
+        if (dueCustomers.length === 0) {
+          container.innerHTML =
+            '<div class="empty-msg">All caught up! No customers currently have a pending balance above ₹0.</div>';
+          return;
+        }
+
+        container.innerHTML = dueCustomers
+          .map((c) => {
+            const bal = getCustomerBalance(c);
+            const isSent = state.blastSentIds.includes(c.id);
+            const waHref = buildWhatsAppStatementUrl(c, bal);
+
+            return `
+              <div class="blast-row ${isSent ? "is-sent" : ""}">
+                <div class="blast-cust-info">
+                  <div class="cust-name-row">
+                    <span class="cust-name">${escapeHtml(c.name)}</span>
+                    <span class="cust-phone">+91 ${escapeHtml(c.phone)}</span>
+                  </div>
+                  <div class="cust-note">
+                    Pending: <strong style="color: var(--terracotta);">${formatINR(bal)}</strong> · ${escapeHtml(getLastItemNote(c))}
+                  </div>
+                </div>
+                <div class="blast-controls">
+                  <button
+                    type="button"
+                    class="sent-toggle-btn ${isSent ? "sent-active" : ""}"
+                    data-toggle-sent="${escapeAttr(c.id)}"
+                  >
+                    ${isSent ? "Sent ✓" : "Mark Sent"}
+                  </button>
+                  <a
+                    href="${waHref}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-wa"
+                    data-blast-send="${escapeAttr(c.id)}"
+                  >
+                    Send Bill on WhatsApp
+                  </a>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll("[data-toggle-sent]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleBlastSentStatus(btn.getAttribute("data-toggle-sent"));
+          });
+        });
+
+        container.querySelectorAll("[data-blast-send]").forEach((link) => {
+          link.addEventListener("click", () => {
+            const cid = link.getAttribute("data-blast-send");
+            if (!state.blastSentIds.includes(cid)) {
+              state.blastSentIds.push(cid);
+              saveState();
+              renderBillBlastQueue();
+            }
+          });
+        });
+      }
+
+      function toggleBlastSentStatus(customerId) {
+        const idx = state.blastSentIds.indexOf(customerId);
+        if (idx >= 0) {
+          state.blastSentIds.splice(idx, 1);
+        } else {
+          state.blastSentIds.push(customerId);
+        }
+        saveState();
+        renderBillBlastQueue();
+      }
+
+      function buildWhatsAppStatementUrl(customer, balance) {
+        const cleanPhone = String(customer.phone || "").replace(/\D/g, "").slice(-10);
+        const recentTx = getSortedTransactions(customer)
+          .filter((tx) => !tx.pendingVerification)
+          .slice(0, 5);
+
+        const txLines =
+          recentTx.length > 0
+            ? recentTx
+                .map((tx, i) => {
+                  const sign = tx.type === "credit" ? "+" : "-";
+                  return `${i + 1}. ${sign}${formatINR(tx.amount)} — ${tx.note} (${formatDateTime(tx.timestamp)})`;
+                })
+                .join("\n")
+            : "No recent itemized entries.";
+
+        const msg = [
+          `Namaste ${customer.name},`,
+          `Warm greetings from *${state.shop.name}*.`,
+          "",
+          "*Recent Itemized Entries:*",
+          txLines,
+          "",
+          `*Total Pending Balance:* ${formatINR(balance)}`,
+          `*Shop UPI ID:* ${state.shop.upiId}`,
+          "",
+          "You can view your Live Passbook and scan the pre-filled UPI QR code when paying.",
+          "Thank you for your continued trust!"
+        ].join("\n");
+
+        return "https://wa.me/91" + cleanPhone + "?text=" + encodeURIComponent(msg);
+      }
+
+      // ==================== 3 & 4. RENDER LEDGER & LIVE PASSBOOK ====================
+      function renderLedgerView() {
+        const cust = getCustomerById(selectedCustomerId);
+        if (!cust) {
+          showScreen("dashboard");
+          return;
+        }
+
+        const bal = getCustomerBalance(cust);
+        const sortedTx = getSortedTransactions(cust);
+
+        document.getElementById("previewBanner").classList.toggle("hidden", !isCustomerPreviewMode);
+        document.getElementById("ownerCounterControls").classList.toggle("hidden", isCustomerPreviewMode);
+        document.getElementById("togglePreviewBtn").classList.toggle("hidden", isCustomerPreviewMode);
+        document.getElementById("customerQrPassbookBox").classList.toggle("hidden", !isCustomerPreviewMode);
+
+        document.getElementById("ledgerAvatar").textContent = getInitials(cust.name);
+        document.getElementById("ledgerCustomerName").textContent = cust.name;
+        document.getElementById("ledgerCustomerPhone").textContent = "+91 " + cust.phone;
+        document.getElementById("ledgerShopMeta").textContent =
+          `${state.shop.name} · UPI: ${state.shop.upiId}`;
+
+        const balEl = document.getElementById("ledgerNetBalance");
+        balEl.textContent = formatINR(bal);
+        balEl.className = "bal-val " + (bal > 0 ? "bal-due" : "bal-clear");
+        balEl.style.fontSize = "1.48rem";
+        document.getElementById("ledgerBalanceTag").textContent =
+          bal > 0 ? "Pending Due" : bal === 0 ? "Cleared" : "Advance";
+
+        document.getElementById("ledgerWaPhoneText").textContent = "+91 " + cust.phone;
+        document.getElementById("ledgerWhatsAppLink").setAttribute(
+          "href",
+          buildWhatsAppStatementUrl(cust, bal)
+        );
+
+        if (isCustomerPreviewMode) {
+          const payable = Math.max(0, Number(bal) || 0);
+          const upiPayload =
+            "upi://pay?pa=" +
+            encodeURIComponent(state.shop.upiId) +
+            "&pn=" +
+            encodeURIComponent(state.shop.name) +
+            "&am=" +
+            encodeURIComponent(String(payable)) +
+            "&cu=INR";
+          renderQrToCanvas(document.getElementById("upiQrCanvas"), upiPayload);
+          document.getElementById("qrPassbookSummary").textContent =
+            `Due Amount: ${formatINR(payable)} · Pay to ${state.shop.name} (${state.shop.upiId})`;
+        }
+
+        document.getElementById("txCountPill").textContent =
+          sortedTx.length === 1 ? "1 entry" : sortedTx.length + " entries";
+
+        const txContainer = document.getElementById("transactionsListContainer");
+        if (sortedTx.length === 0) {
+          txContainer.innerHTML =
+            '<div class="empty-msg">No passbook entries yet for this customer.</div>';
+          return;
+        }
+
+        txContainer.innerHTML = sortedTx
+          .map((tx) => {
+            const isCredit = tx.type === "credit";
+            const badgeClass = isCredit ? "credit" : "payment";
+            const sign = isCredit ? "+" : "-";
+            const typeLabel = isCredit ? "Udhar / Item" : "Payment (Jama)";
+            const isPendingVerify = Boolean(tx.pendingVerification);
+
+            let rightActionsHtml = "";
+            if (!isCustomerPreviewMode && isPendingVerify) {
+              rightActionsHtml = `
+                <button
+                  type="button"
+                  class="btn btn-xs btn-jama"
+                  data-approve-tx="${escapeAttr(tx.id)}"
+                >
+                  Approve Payment
+                </button>
+              `;
+            }
+
+            return `
+              <div class="tx-row">
+                <div class="tx-left">
+                  <div class="tx-title-line">
+                    <span class="tx-title">${escapeHtml(tx.note)}</span>
+                    <span class="locked-pill">🔒 Locked Receipt</span>
+                    ${
+                      isPendingVerify
+                        ? '<span class="pending-verify-pill">⏳ Pending Verification</span>'
+                        : ""
+                    }
+                  </div>
+                  <div class="tx-time">${typeLabel} · ${escapeHtml(formatDateTime(tx.timestamp))}</div>
+                </div>
+                <div class="tx-right-group">
+                  ${rightActionsHtml}
+                  <div class="tx-amt ${badgeClass}">${sign} ${formatINR(tx.amount)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        txContainer.querySelectorAll("[data-approve-tx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            approveCustomerPayment(btn.getAttribute("data-approve-tx"));
+          });
+        });
+      }
+
+      function approveCustomerPayment(txId) {
+        const cust = getCustomerById(selectedCustomerId);
+        if (!cust) return;
+        const tx = cust.transactions.find((item) => item.id === txId);
+        if (!tx) return;
+        tx.pendingVerification = false;
+        tx.locked = true;
+        saveState();
+        renderLedgerView();
+        showToast("Payment approved & locked in passbook");
+      }
+
+      // ==================== MODALS & QUICK-TAP CHIPS ====================
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      document.querySelectorAll(".modal-bg").forEach((bg) => {
+        bg.addEventListener("click", (e) => {
+          if (e.target === bg) bg.classList.add("hidden");
+        });
+      });
+
+      // Shop & UPI Setup Modal
+      document.getElementById("openShopSetupBtn").addEventListener("click", () => {
+        document.getElementById("shopNameInput").value = state.shop.name;
+        document.getElementById("shopUpiInput").value = state.shop.upiId;
+        document.getElementById("quickItemsConfigInput").value = state.shop.quickItems
+          .map((q) => (q.price ? `${q.label} @${q.price}` : q.label))
+          .join("\n");
+        document.getElementById("shopSetupError").textContent = "";
+        openModal("shopSetupModal");
+      });
+
+      document.getElementById("shopSetupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("shopNameInput").value.trim();
+        const upiVal = document.getElementById("shopUpiInput").value.trim();
+        const rawLines = document.getElementById("quickItemsConfigInput").value.split("\n");
+        const errEl = document.getElementById("shopSetupError");
+
+        clearInvalidFields(["shopNameInput", "shopUpiInput"]);
+        if (nameVal.length < 2 || nameVal.length > 80) {
+          setFieldError("shopNameInput", errEl, tr("Enter a shop name between 2 and 80 characters."));
+          return;
+        }
+        if (!/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z0-9]{2,64}$/.test(upiVal)) {
+          setFieldError("shopUpiInput", errEl, tr("Enter a valid UPI ID, for example shopname@okaxis."));
+          return;
+        }
+        const configLines = rawLines.map(line => line.trim()).filter(Boolean);
+        if (configLines.length > 30 || configLines.some(line => line.length > 60)) {
+          errEl.textContent = tr("Use up to 30 quick items; each item must be 60 characters or fewer.");
+          return;
+        }
+
+        const parsedItems = rawLines
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const atMatch = line.match(/^(.+?)\s*@\s*(\d+(?:\.\d+)?)$/);
+            if (atMatch) {
+              return { label: atMatch[1].trim(), price: Number(atMatch[2]) };
+            }
+            const rupeeMatch = line.match(/₹\s*(\d+(?:\.\d+)?)/);
+            return {
+              label: line,
+              price: rupeeMatch ? Number(rupeeMatch[1]) : null
+            };
+          });
+
+        const uniqueLabels = new Set();
+        for (const item of parsedItems) {
+          const key = item.label.toLocaleLowerCase();
+          if (!item.label || item.label.length > 60 || uniqueLabels.has(key) ||
+              (item.price !== null && (!Number.isFinite(item.price) || item.price < 0 || item.price > 10000000))) {
+            errEl.textContent = tr("Check quick items: names must be unique (1–60 characters) and prices must be between ₹0 and ₹1,00,00,000.");
+            return;
+          }
+          uniqueLabels.add(key);
+        }
+        state.shop.name = nameVal;
+        state.shop.upiId = upiVal.toLowerCase();
+        state.shop.quickItems = parsedItems.length > 0 ? parsedItems : DEFAULT_QUICK_ITEMS.slice();
+        saveState();
+        closeModal("shopSetupModal");
+        renderDashboard();
+        if (currentScreen === "ledger") renderLedgerView();
+        if (currentScreen === "blast") renderBillBlastQueue();
+        showToast("Shop & UPI setup saved");
+      });
+
+      // Add Customer Modal
+      document.getElementById("openAddCustomerBtn").addEventListener("click", () => {
+        document.getElementById("newCustomerName").value = "";
+        document.getElementById("newCustomerPhone").value = "";
+        document.getElementById("addCustomerError").textContent = "";
+        openModal("addCustomerModal");
+      });
+
+      document.getElementById("addCustomerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("newCustomerName").value.trim();
+        let digits = document.getElementById("newCustomerPhone").value.replace(/\D/g, "");
+        if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+        const errEl = document.getElementById("addCustomerError");
+
+        clearInvalidFields(["newCustomerName", "newCustomerPhone"]);
+        if (nameVal.length < 2 || nameVal.length > 80 || !/[\p{L}]/u.test(nameVal)) {
+          setFieldError("newCustomerName", errEl, tr("Enter a customer name between 2 and 80 characters."));
+          return;
+        }
+        if (!/^[6-9][0-9]{9}$/.test(digits)) {
+          setFieldError("newCustomerPhone", errEl, tr("Enter a valid Indian mobile number starting with 6, 7, 8 or 9."));
+          return;
+        }
+        if (state.customers.some(c => String(c.phone).replace(/\D/g, "").slice(-10) === digits)) {
+          setFieldError("newCustomerPhone", errEl, tr("A customer with this mobile number already exists."));
+          return;
+        }
+
+        state.customers.unshift({
+          id: "cust_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name: nameVal,
+          phone: digits,
+          transactions: []
+        });
+        saveState();
+        closeModal("addCustomerModal");
+        renderDashboard();
+        showToast("Added customer: " + nameVal);
+      });
+
+      // 5-Second Entry Modal (Udhar / Jama)
+      function openTxModal(type) {
+        if (isCustomerPreviewMode) return;
+        activeTxType = type;
+        const isCredit = type === "credit";
+        document.getElementById("txModalTitle").textContent = isCredit
+          ? "+ Add Udhar"
+          : "✓ Record Payment";
+        document.getElementById("txAmountInput").value = "";
+        document.getElementById("txNoteInput").value = "";
+        document.getElementById("txFormError").textContent = "";
+
+        const submitBtn = document.getElementById("txSubmitBtn");
+        submitBtn.textContent = isCredit ? "Save Udhar Entry" : "Save Jama Payment";
+        submitBtn.className = "btn " + (isCredit ? "btn-udhar" : "btn-jama");
+
+        const chipsBox = document.getElementById("quickChipsBox");
+        if (isCredit) {
+          chipsBox.classList.remove("hidden");
+          renderQuickChips();
+        } else {
+          chipsBox.classList.add("hidden");
+        }
+
+        openModal("txModal");
+        setTimeout(() => document.getElementById("txAmountInput").focus(), 40);
+      }
+
+      function renderQuickChips() {
+        const container = document.getElementById("quickChipsContainer");
+        container.innerHTML = state.shop.quickItems
+          .map((item, idx) => {
+            const suffix = item.price ? ` (${formatINR(item.price)})` : "";
+            return `<button type="button" class="item-chip-btn" data-chip-idx="${idx}">${escapeHtml(item.label + suffix)}</button>`;
+          })
+          .join("");
+
+        container.querySelectorAll("[data-chip-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-chip-idx"));
+            const item = state.shop.quickItems[idx];
+            if (!item) return;
+            document.getElementById("txNoteInput").value = item.label;
+            if (item.price && Number(item.price) > 0) {
+              document.getElementById("txAmountInput").value = String(item.price);
+            }
+          });
+        });
+      }
+
+      document.getElementById("openGiveUdharBtn").addEventListener("click", () => openTxModal("credit"));
+      document.getElementById("openGotPaymentBtn").addEventListener("click", () => openTxModal("payment"));
+
+      document.getElementById("txForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cust = getCustomerById(selectedCustomerId);
+        if (!cust) return;
+
+        const amount = Number(document.getElementById("txAmountInput").value);
+        const note = document.getElementById("txNoteInput").value.trim();
+        const errEl = document.getElementById("txFormError");
+
+        clearInvalidFields(["txAmountInput", "txNoteInput"]);
+        if (!Number.isFinite(amount) || amount <= 0 || amount > 10000000 || !/^\d+(?:\.\d{1,2})?$/.test(String(document.getElementById("txAmountInput").value).trim())) {
+          setFieldError("txAmountInput", errEl, tr("Enter an amount greater than ₹0, up to ₹1,00,00,000, with at most 2 decimal places."));
+          return;
+        }
+        if (!note || note.length > 120) {
+          setFieldError("txNoteInput", errEl, tr("Enter an item or note (1–120 characters)."));
+          return;
+        }
+
+        cust.transactions.push({
+          id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          type: activeTxType,
+          amount: amount,
+          note: note,
+          timestamp: Date.now(),
+          locked: true
+        });
+
+        saveState();
+        closeModal("txModal");
+        renderLedgerView();
+        renderDashboard();
+        showToast(activeTxType === "credit" ? "Udhar entry locked & saved" : "Payment locked & saved");
+      });
+
+      // Customer Live Passbook "I Have Paid This Amount" Alert
+      document.getElementById("customerPaidBtn").addEventListener("click", () => {
+        const cust = getCustomerById(selectedCustomerId);
+        if (!cust) return;
+        const bal = Math.max(0, getCustomerBalance(cust));
+        if (bal <= 0) {
+          showToast("No pending balance due");
+          return;
+        }
+
+        cust.transactions.push({
+          id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          type: "payment",
+          amount: bal,
+          note: "Customer marked paid via Live Passbook UPI QR",
+          timestamp: Date.now(),
+          locked: true,
+          pendingVerification: true
+        });
+
+        saveState();
+        renderLedgerView();
+        showToast("Payment alert sent to shopkeeper for verification");
+      });
+
+
+      // Local browser backup: export/import JSON. No data is sent to a server.
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ app: "KhataLive", version: 1, exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "khatalive-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast("Backup downloaded");
+      });
+      document.getElementById("importBackupBtn").addEventListener("click", () => document.getElementById("importBackupFile").click());
+      document.getElementById("importBackupFile").addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 5 * 1024 * 1024) throw new Error("Backup file must be 5 MB or smaller.");
+          const parsed = JSON.parse(await file.text());
+          const candidate = parsed && parsed.data ? parsed.data : parsed;
+          if (!candidate || !candidate.shop || typeof candidate.shop.name !== "string" ||
+              typeof candidate.shop.upiId !== "string" || !Array.isArray(candidate.customers) ||
+              !candidate.customers.every(c => c && typeof c.id === "string" && typeof c.name === "string" &&
+                /^\d{10}$/.test(String(c.phone)) && Array.isArray(c.transactions))) {
+            throw new Error("This file is not a valid KhataLive backup.");
+          }
+          if (!confirm("Restore this backup? Current browser data will be replaced.")) return;
+          state = candidate;
+          if (!Array.isArray(state.blastSentIds)) state.blastSentIds = [];
+          if (!Array.isArray(state.shop.quickItems)) state.shop.quickItems = DEFAULT_QUICK_ITEMS.slice();
+          saveState();
+          closeModal("shopSetupModal");
+          selectedCustomerId = null; isCustomerPreviewMode = false;
+          renderDashboard();
+          showToast("Backup restored successfully");
+        } catch (error) {
+          document.getElementById("shopSetupError").textContent = error.message || "Could not restore backup.";
+        } finally {
+          event.target.value = "";
+        }
+      });
+
+      // ==================== EVENT WIRING ====================
+      document.getElementById("openBillBlastBtn").addEventListener("click", () => showScreen("blast"));
+      document.getElementById("backFromBlastBtn").addEventListener("click", () => showScreen("dashboard"));
+      document.getElementById("backFromLedgerBtn").addEventListener("click", () => showScreen("dashboard"));
+      document.getElementById("customerSearchInput").addEventListener("input", renderDashboard);
+
+      document.getElementById("togglePreviewBtn").addEventListener("click", () => {
+        isCustomerPreviewMode = true;
+        renderLedgerView();
+      });
+
+      document.getElementById("printPassbookBtn").addEventListener("click", () => {
+        if (!selectedCustomerId) {
+          showToast("Open a customer passbook before printing");
+          return;
+        }
+        window.print();
+      });
+
+      document.getElementById("exitPreviewBtn").addEventListener("click", () => {
+        isCustomerPreviewMode = false;
+        renderLedgerView();
+      });
+
+      document.getElementById("copyUpiIdBtn").addEventListener("click", () => {
+        const upi = state.shop.upiId;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(upi).then(
+            () => showToast("Copied UPI ID: " + upi),
+            () => fallbackCopy(upi)
+          );
+        } else {
+          fallbackCopy(upi);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied UPI ID: " + text);
+        } catch (e) {
+          showToast("UPI ID: " + text);
+        }
+        document.body.removeChild(helper);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      applyTheme(currentTheme);
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(currentTheme);
+      });
+      const languageSelect = document.getElementById("languageSelect");
+      languageSelect.value = currentLanguage;
+      languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
+      translatePage();
+      languageObserver.observe(document.body, { childList: true, subtree: true });
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
