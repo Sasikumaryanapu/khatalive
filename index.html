@@ -1301,116 +1301,121 @@
       #previewBanner, #toast { display: none !important; }
     }
 
+  
+    /* Category-based starter catalogue */
+    .catalog-setup-card{background:#f7faf8;border:1px solid var(--line-soft);border-radius:16px;padding:16px;margin:4px 0 18px}
+    .catalog-setup-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .catalog-setup-heading strong{font-size:1rem}.catalog-setup-heading p{font-size:.8rem;color:var(--ink-muted);margin-top:3px}
+    .catalog-spark{white-space:nowrap;font-size:.7rem;font-weight:800;color:var(--sage);background:#eaf3ed;padding:5px 8px;border-radius:99px}
+    .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 9px}.catalog-toolbar strong{display:block;font-size:.86rem}.catalog-toolbar small{display:block;color:var(--ink-muted);font-size:.73rem}
+    .catalog-search{min-height:42px;margin-bottom:9px}.catalog-product-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:270px;overflow:auto;padding:2px 2px 8px}
+    .catalog-product{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:9px;min-width:0}.catalog-product input[type=checkbox]{width:17px;height:17px;accent-color:var(--sage);flex-shrink:0}.catalog-product-name{font-size:.78rem;font-weight:650;line-height:1.25;flex:1;min-width:0}.catalog-product-price{width:68px;min-width:0;padding:6px;border:1px solid var(--line-soft);border-radius:7px;font:inherit;font-size:.75rem}.catalog-product.is-selected{border-color:#9bbca7;background:#f3f8f4}.custom-product-row{display:flex;gap:8px;margin-top:8px}.custom-product-row .field-input{min-width:0;flex:1}.catalog-footnote{font-size:.72rem;color:var(--ink-muted);margin-top:10px}.catalog-empty{grid-column:1/-1;padding:18px;text-align:center;color:var(--ink-muted);font-size:.82rem}
+    @media(max-width:520px){.catalog-setup-card{padding:12px}.catalog-product-list{grid-template-columns:1fr}.catalog-product-price{width:76px}.catalog-setup-heading{display:block}.catalog-spark{display:inline-block;margin-top:8px}.catalog-toolbar{align-items:flex-end}}
 
-    /* Eye-comfort themes: muted warm light palette and low-glare dark palette. */
-    :root {
-      color-scheme: light;
-      --bg-page: #e9eee9;
-      --bg-card: #f3f6f2;
-      --bg-soft: #e3eae3;
-      --bg-hover: #eaf0e9;
-      --ink-main: #26332c;
-      --ink-sub: #526258;
-      --ink-muted: #718076;
-      --line-soft: #d5dfd6;
-      --line-mid: #c2d0c4;
-      --sage: #3b6956;
-      --sage-hover: #2d5344;
-      --sage-soft: #dce9df;
-      --sage-ring: rgba(59, 105, 86, .16);
-      --terracotta-soft: #f4e3df;
-      --leaf-soft: #e0ece3;
-      --amber-soft: #f1eadb;
-      --shadow-gentle: 0 2px 10px rgba(35, 55, 42, .045);
-    }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-page: #171e1a;
-      --bg-card: #222c26;
-      --bg-soft: #2a362e;
-      --bg-hover: #2d3a32;
-      --ink-main: #e4ebe5;
-      --ink-sub: #c0ccc2;
-      --ink-muted: #9aa99d;
-      --line-soft: #3a493f;
-      --line-mid: #506154;
-      --sage: #83b69a;
-      --sage-hover: #a0cbb0;
-      --sage-soft: #30483a;
-      --sage-ring: rgba(131, 182, 154, .2);
-      --terracotta: #e58a7b;
-      --terracotta-hover: #f0a195;
-      --terracotta-soft: #482e2b;
-      --terracotta-line: #69423d;
-      --leaf: #8fc6a0;
-      --leaf-hover: #a9d7b6;
-      --leaf-soft: #2d4435;
-      --leaf-line: #45644f;
-      --amber-warm: #e4bd79;
-      --amber-soft: #403827;
-      --amber-line: #66563a;
-      --wa: #5b9c91;
-      --wa-hover: #70b2a6;
-      --shadow-gentle: 0 2px 12px rgba(0, 0, 0, .14);
-      --shadow-float: 0 12px 28px rgba(0, 0, 0, .28);
-      --shadow-modal: 0 22px 48px rgba(0, 0, 0, .42);
-    }
-    html[data-theme="dark"] body { background: var(--bg-page); color: var(--ink-main); }
-    html[data-theme="dark"] .header-card,
-    html[data-theme="dark"] .kpi-card,
-    html[data-theme="dark"] .panel,
-    html[data-theme="dark"] .profile-box,
-    html[data-theme="dark"] .qr-passbook-card,
-    html[data-theme="dark"] .modal-box,
-    html[data-theme="dark"] .search-field,
-    html[data-theme="dark"] .field-input,
-    html[data-theme="dark"] .btn-soft,
-    html[data-theme="dark"] .pill,
-    html[data-theme="dark"] .qr-frame,
-    html[data-theme="dark"] .balance-card,
-    html[data-theme="dark"] .modal-top,
-    html[data-theme="dark"] .modal-foot {
-      background-color: var(--bg-card) !important;
-      color: var(--ink-main);
-      border-color: var(--line-soft);
-    }
-    html[data-theme="dark"] .panel-head,
-    html[data-theme="dark"] .modal-top,
-    html[data-theme="dark"] .modal-foot { background: var(--bg-soft) !important; }
-    html[data-theme="dark"] .field-input,
-    html[data-theme="dark"] .search-field { color: var(--ink-main); }
-    html[data-theme="dark"] .field-input::placeholder,
-    html[data-theme="dark"] .search-field::placeholder { color: var(--ink-muted); }
-    html[data-theme="dark"] .field-label,
-    html[data-theme="dark"] .kpi-label,
-    html[data-theme="dark"] .cust-name,
-    html[data-theme="dark"] .tx-title,
-    html[data-theme="dark"] .panel-heading,
-    html[data-theme="dark"] .shop-title,
-    html[data-theme="dark"] .modal-heading { color: var(--ink-main); }
-    html[data-theme="dark"] .cust-row:hover,
-    html[data-theme="dark"] .blast-row.is-sent { background: var(--bg-hover); }
-    html[data-theme="dark"] .initials { background: var(--sage-soft); color: var(--sage-hover); border-color: var(--line-mid); }
-    html[data-theme="dark"] .pro-badge { background: var(--sage-soft); color: var(--sage-hover); border-color: var(--line-mid); }
-    html[data-theme="dark"] .upi-tag { background: var(--bg-soft); color: var(--ink-sub); border-color: var(--line-soft); }
-    html[data-theme="dark"] .btn-soft:hover { background: var(--bg-hover) !important; }
-    html[data-theme="dark"] .modal-bg { background: rgba(5, 10, 7, .72); }
-    html[data-theme="dark"] .modal-foot { box-shadow: 0 -5px 14px rgba(0,0,0,.12); }
-    html[data-theme="dark"] .sent-toggle-btn,
-    html[data-theme="dark"] .repeat-btn { background: var(--bg-soft); color: var(--ink-main); border-color: var(--line-mid); }
-    html[data-theme="dark"] .qr-caption { color: var(--ink-muted); }
-    html[data-theme="dark"] .toast { background: #e4ebe5; color: #1d2921; }
-    .theme-toggle { min-height: 42px; }
-    .theme-toggle svg { flex: 0 0 auto; }
-    @media (max-width: 640px) {
-      .header-right { grid-template-columns: 1fr 1fr; }
-      .header-right > .theme-toggle { width: 100%; }
-      .header-right > .language-control { grid-column: 1 / -1; justify-self: start; }
-    }
-    @media print {
-      html[data-theme="dark"] body { background: #fff !important; color: #111 !important; }
-    }
 
+    .kl-workspace{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.kl-workspace .btn{flex:1 1 180px;min-height:48px}
+    .kl-order-card,.kl-store-card{background:var(--bg-card);border:1px solid var(--line-soft);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--shadow-gentle)}
+    .kl-order-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.kl-muted{color:var(--ink-muted);font-size:.8rem}.kl-status{font-size:.72rem;font-weight:800;border-radius:99px;padding:5px 9px;background:var(--sage-soft);color:var(--sage)}
+    .kl-order-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.kl-order-actions select{max-width:180px}.kl-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kl-store-product{border:1px solid var(--line-soft);border-radius:12px;padding:11px;background:#fff}.kl-store-product button{width:100%;margin-top:8px}.kl-voice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.kl-voice-btn{white-space:nowrap}.kl-voice-help{font-size:.72rem;color:var(--ink-muted);margin-top:5px}.kl-store-hero{padding:18px;background:var(--sage-soft);border-radius:16px;margin-bottom:14px}.kl-store-hero h2{font-size:1.35rem}.kl-cart-line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+    @media(max-width:520px){.kl-store-grid{grid-template-columns:1fr}.kl-order-top{display:block}.kl-order-top .kl-status{display:inline-block;margin-top:7px}}
+
+
+    /* ==================== FINAL RESPONSIVE APPLICATION LAYER ==================== */
+    html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+    body { overflow-x:hidden; }
+    .shell { width:100%; max-width:1180px; margin-inline:auto; min-width:0; }
+    .shell > section { min-width:0; width:100%; }
+    .header-card,.header-info,.header-right,.panel,.panel-head,.profile-box,.ledger-nav,.toolbar,.kl-store-hero,.kl-store-tools,.kl-orders-heading { min-width:0; }
+    .header-card { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    .header-info { flex:1 1 300px; min-width:0; }
+    .header-right { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; min-width:0; }
+    .title-row,.panel-head,.ledger-nav,.ledger-nav-right,.profile-head,.cust-row,.kl-order-top { min-width:0; }
+    .title-row h1,.panel-heading,.cust-name,.kl-order-items,.kl-cart-label { overflow-wrap:anywhere; }
+    .panel { overflow:hidden; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .field-input,button,.btn,select,textarea { max-width:100%; }
+    input,select,textarea { min-width:0; }
+    .kl-store-hero { padding:clamp(16px,3vw,26px); }
+    .kl-store-hero h2 { font-size:clamp(1.35rem,4vw,2rem); overflow-wrap:anywhere; }
+    .kl-store-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
+    .kl-store-search { display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:0; border:1px solid var(--line-mid); border-radius:12px; padding:0 12px; background:#fff; color:var(--ink-muted); }
+    .kl-store-search input { width:100%; min-height:46px; border:0; outline:0; background:transparent; font:inherit; color:var(--ink-main); }
+    .kl-store-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:16px; }
+    .kl-store-product { display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:9px; min-width:0; border:1px solid var(--line-soft); border-radius:14px; padding:13px; background:#fff; }
+    .kl-product-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; min-width:0; }
+    .kl-product-card-top strong { overflow-wrap:anywhere; }
+    .kl-qty-badge { flex:none; font-size:.68rem; border-radius:99px; padding:3px 7px; background:var(--sage-soft); color:var(--sage); font-weight:800; }
+    .kl-store-product .btn { width:100%; margin-top:auto; }
+    .kl-empty-products,.kl-empty-orders { grid-column:1/-1; text-align:center; padding:30px 18px; color:var(--ink-muted); }
+    .kl-cart-panel form { padding:16px 20px 20px; }
+    .kl-cart-lines { padding:4px 20px 0; }
+    .kl-cart-line { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-soft); }
+    .kl-cart-label { min-width:0; display:flex; flex-direction:column; gap:3px; }
+    .kl-cart-label small { color:var(--ink-muted); }
+    .kl-qty-control { display:flex; align-items:center; gap:10px; flex:none; }
+    .kl-qty-control button { width:34px; height:34px; border:1px solid var(--line-mid); border-radius:9px; background:#fff; color:var(--sage); font-size:1.1rem; font-weight:800; }
+    .kl-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .kl-submit-order { width:100%; min-height:50px; }
+    .kl-track-form { display:grid; grid-template-columns:1.2fr 1fr auto; gap:10px; padding:16px 20px; }
+    .kl-track-result { margin:0 20px 18px; padding:14px; border:1px solid var(--line-soft); border-radius:13px; background:var(--bg-hover); display:grid; gap:7px; overflow-wrap:anywhere; }
+    .kl-orders-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+    .kl-orders-heading h2 { font-size:clamp(1.2rem,3vw,1.55rem); letter-spacing:-.03em; }
+    .kl-order-filters { display:flex; flex-wrap:wrap; gap:6px; }
+    .kl-order-filters .is-active { background:var(--sage-soft); color:var(--sage); border-color:#b8d3c0; }
+    .kl-vendor-order-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .kl-order-card { min-width:0; border:1px solid var(--line-soft); border-radius:16px; padding:16px; background:#fff; box-shadow:var(--shadow-gentle); }
+    .kl-order-ref { color:var(--sage); font-size:.72rem; font-weight:850; letter-spacing:.06em; margin-bottom:4px; }
+    .kl-order-items { margin:13px 0; padding:12px; border-radius:11px; background:var(--bg-hover); line-height:1.7; }
+    .kl-order-note,.kl-linked-note { color:var(--ink-muted); font-size:.78rem; margin:8px 0; }
+    .kl-linked-note { color:var(--sage); font-weight:750; }
+    .kl-status { display:inline-flex; align-items:center; white-space:nowrap; font-size:.7rem; font-weight:850; border-radius:99px; padding:6px 10px; background:var(--sage-soft); color:var(--sage); }
+    .kl-status-new { background:#fff4df; color:#8a5a13; }
+    .kl-status-rejected,.kl-status-cancelled { background:#fff0ed; color:#a44739; }
+    .kl-status-completed { background:#e9f5ec; color:#286448; }
+    .kl-order-confirm-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .kl-order-confirm-grid .field-group { margin:0; }
+    .kl-order-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .kl-order-actions .btn { flex:1 1 auto; }
+    .kl-order-actions .btn:disabled { opacity:.5; cursor:not-allowed; }
+    [aria-invalid="true"] { border-color:var(--terracotta)!important; box-shadow:0 0 0 2px rgba(189,89,73,.12)!important; }
+    .kl-empty-icon { font-size:2rem; margin-bottom:8px; }
+    @media(max-width:900px) { .kl-store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .kl-vendor-order-list { grid-template-columns:1fr; } }
+    @media(max-width:640px) {
+      .shell { padding:12px 10px 36px!important; }
+      .header-card { padding:15px!important; }
+      .header-right { display:grid!important; grid-template-columns:1fr!important; width:100%; }
+      .header-right > *, .header-right .btn { width:100%; }
+      .language-control { justify-self:stretch!important; justify-content:space-between; }
+      .language-control select { flex:1; }
+      .ledger-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+      .kl-store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px; }
+      .kl-store-product { padding:10px; border-radius:12px; }
+      .kl-store-product .btn { white-space:normal; line-height:1.25; padding:8px; }
+      .kl-cart-panel form { padding:13px; }
+      .kl-cart-lines { padding:0 13px; }
+      .kl-form-grid { grid-template-columns:1fr; gap:0; }
+      .kl-track-form { grid-template-columns:1fr; padding:13px; }
+      .kl-track-form .btn { width:100%; }
+      .kl-track-result { margin:0 13px 13px; }
+      .kl-orders-heading { display:block; }
+      .kl-order-filters { margin-top:12px; }
+      .kl-order-filters .btn { flex:1 1 auto; }
+      .kl-order-card { padding:13px; }
+      .kl-order-top { display:flex!important; justify-content:space-between; }
+      .kl-order-confirm-grid { grid-template-columns:1fr; gap:0; }
+      .kl-order-actions { display:grid; grid-template-columns:1fr; }
+      .kl-order-actions .btn { width:100%; }
+      .panel-head { padding:13px!important; }
+      .toast { bottom:calc(12px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); }
+    }
+    @media(max-width:390px) {
+      .kl-store-grid { grid-template-columns:1fr; }
+      .kl-order-top { display:block!important; }
+      .kl-order-top .kl-status { margin-top:8px; }
+      .kl-order-filters .btn { font-size:.75rem; padding:8px; }
+      .kl-cart-line { align-items:flex-start; }
+    }
+    @media(hover:hover) { .kl-store-product:hover,.kl-order-card:hover { border-color:#c8dacf; box-shadow:0 8px 24px rgba(31,52,40,.07); } }
   </style>
 </head>
 <body>
@@ -1444,10 +1449,6 @@
           <button type="button" id="openShopSetupBtn" class="btn btn-soft">
             <span aria-hidden="true">⚙</span>
             <span>Shop &amp; UPI Setup</span>
-          </button>
-          <button type="button" id="themeToggleBtn" class="btn btn-soft theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
-            <svg id="themeToggleIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
-            <span id="themeToggleLabel">Dark mode</span>
           </button>
           <label class="language-control" for="languageSelect" style="display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;">
             <span>Language</span>
@@ -1489,6 +1490,12 @@
         </button>
       </div>
 
+      <div class="kl-workspace" aria-label="Shop tools">
+        <button type="button" id="openCustomerShopBtn" class="btn btn-sage">🛍 Customer Shop Preview</button>
+        <button type="button" id="shareCustomerShopBtn" class="btn btn-soft">↗ Share Shop Link</button>
+        <button type="button" id="openOrdersBtn" class="btn btn-soft">📦 Orders <span id="orderCountBadge" class="pill">0</span></button>
+      </div>
+
       <div class="toolbar">
         <div class="search-wrap">
           <span class="search-glyph" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
@@ -1513,6 +1520,29 @@
         <div id="customerListContainer"></div>
       </div>
     </section>
+
+    <!-- CUSTOMER-FACING SHOP: request-first checkout, no customer app required -->
+    <section id="customerShopView" class="hidden">
+      <div class="ledger-nav"><button type="button" id="backFromCustomerShopBtn" class="btn btn-soft">← Shop dashboard</button><span class="pill">Customer view</span></div>
+      <div class="kl-store-hero"><div class="brand-mark">KHATALIVE · SHOP LINK</div><h2 id="storeShopName">My Shop</h2><p class="kl-muted">Browse popular items or tell the shop what you need. The shop will confirm price and availability before your order is final.</p></div>
+      <div class="kl-store-tools">
+        <label class="kl-store-search"><span aria-hidden="true">⌕</span><input id="storeProductSearch" type="search" placeholder="Search items in this shop" aria-label="Search shop products"></label>
+        <span class="kl-muted">Prices shown are indicative; the shop confirms the final amount.</span>
+      </div>
+      <div class="panel"><div class="panel-head"><span class="panel-heading">Shop catalogue</span><span class="pill" id="storeCategoryLabel">Shop</span></div><div id="storeProductGrid" class="kl-store-grid"></div></div>
+      <div class="panel kl-cart-panel"><div class="panel-head"><div><span class="panel-heading">Your request</span><p class="kl-muted">Add products or describe anything else you need.</p></div><span class="pill" id="storeCartCount">0 items</span></div>
+        <div id="storeCartLines" class="kl-cart-lines"><p class="kl-muted">Your selected items will appear here.</p></div>
+        <form id="customerOrderForm" novalidate><div class="kl-form-grid"><div class="field-group"><label class="field-label" for="storeCustomerName">Your name *</label><input id="storeCustomerName" class="field-input" required maxlength="80" autocomplete="name" placeholder="Enter your name"></div>
+        <div class="field-group"><label class="field-label" for="storeCustomerPhone">Mobile number *</label><input id="storeCustomerPhone" class="field-input" inputmode="numeric" autocomplete="tel-national" maxlength="14" required placeholder="10-digit mobile number"></div></div>
+        <div class="field-group"><label class="field-label" for="storeOrderText">Additional items / instructions</label><textarea id="storeOrderText" class="field-input" rows="3" maxlength="500" placeholder="Example: 2 milk, 1 bread, 1 dozen eggs"></textarea><div class="kl-voice-row"><button type="button" id="storeVoiceBtn" class="btn btn-soft kl-voice-btn">🎙 Speak order</button><span class="kl-muted">Voice input needs browser permission. Keyboard dictation also works.</span></div></div>
+        <div class="field-group"><label class="field-label" for="storeOrderNote">Pickup / delivery note (optional)</label><input id="storeOrderNote" class="field-input" maxlength="160" placeholder="Pickup around 6 PM"></div>
+        <div id="storeOrderError" class="field-err" role="alert"></div><button type="submit" class="btn btn-sage kl-submit-order">Send order request</button><p class="kl-voice-help">This is only a request, not a confirmed order. The shop will confirm availability, price and collection details. No payment is collected here.</p></form>
+      </div>
+      <div class="panel kl-track-panel"><div class="panel-head"><div><span class="panel-heading">Track an order</span><p class="kl-muted">Check the latest status using your order reference and mobile number.</p></div></div><form id="trackOrderForm" class="kl-track-form" novalidate><input id="trackOrderRef" class="field-input" maxlength="24" placeholder="Order reference (e.g. KL-123456)" aria-label="Order reference" required><input id="trackOrderPhone" class="field-input" inputmode="numeric" maxlength="14" placeholder="Mobile number" aria-label="Mobile number" required><button class="btn btn-soft" type="submit">Check status</button></form><div id="trackedOrderResult" aria-live="polite"></div></div>
+    </section>
+
+    <!-- VENDOR ORDER INBOX -->
+    <section id="ordersView" class="hidden"><div class="ledger-nav"><button type="button" id="backFromOrdersBtn" class="btn btn-soft">← Dashboard</button><span class="pill">Vendor only</span></div><div class="kl-orders-heading"><div><h2>Customer orders</h2><p class="kl-muted">Review requests, confirm price and availability, then move each order through fulfilment.</p></div><div class="kl-order-filters"><button type="button" class="btn btn-soft btn-sm is-active" data-order-filter="all">All</button><button type="button" class="btn btn-soft btn-sm" data-order-filter="new">New</button><button type="button" class="btn btn-soft btn-sm" data-order-filter="active">In progress</button><button type="button" class="btn btn-soft btn-sm" data-order-filter="completed">Completed</button></div></div><div id="vendorOrdersList" class="kl-vendor-order-list"></div></section>
 
     <!-- ==================== 2. MONTH-END BILL BLAST QUEUE SCREEN ==================== -->
     <section id="billBlastView" class="hidden">
@@ -1646,19 +1676,40 @@
             <input type="text" id="shopNameInput" class="field-input" required maxlength="80" autocomplete="organization" placeholder="e.g., Rani Fancy, Tiffin & Daily Mart" />
           </div>
           <div class="field-group">
-            <label for="shopUpiInput" class="field-label">Shop UPI ID</label>
-            <input type="text" id="shopUpiInput" class="field-input" required maxlength="64" autocapitalize="none" spellcheck="false" placeholder="e.g., ranimart@okaxis" />
+            <label for="shopUpiInput" class="field-label">Shop UPI ID <span style="font-weight:500;color:var(--ink-muted)">(optional — add later)</span></label>
+            <input type="text" id="shopUpiInput" class="field-input" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="e.g., ranimart@okaxis" />
           </div>
-          <div class="field-group" style="margin-bottom: 0;">
-            <label for="quickItemsConfigInput" class="field-label">
-              Custom Quick-Tap Items (one per line, optional @price like "Daily Tiffin @80")
-            </label>
-            <textarea
-              id="quickItemsConfigInput"
-              class="field-input"
-              rows="5"
-              placeholder="Bangles & Clips&#10;Cosmetics&#10;Daily Tiffin @80&#10;Milk 1L @65&#10;Gift Pack"
-            ></textarea>
+          <div class="catalog-setup-card">
+            <div class="catalog-setup-heading">
+              <div><strong>What type of shop is this?</strong><p>Choose a category to get a ready-made list of commonly sold products.</p></div>
+              <span class="catalog-spark">✦ Starter catalogue</span>
+            </div>
+            <label for="shopCategoryInput" class="field-label">Shop category</label>
+            <select id="shopCategoryInput" class="field-input">
+              <option value="kirana">🛒 Kirana / General Store</option>
+              <option value="tiffin">🍱 Tiffin / Meals</option>
+              <option value="bakery">🥐 Bakery / Sweets</option>
+              <option value="fruitveg">🥬 Fruits & Vegetables</option>
+              <option value="dairy">🥛 Milk & Dairy</option>
+              <option value="stationery">📚 Stationery / Books</option>
+              <option value="fancy">💄 Fancy / Cosmetics</option>
+              <option value="clothing">👕 Clothing</option>
+              <option value="mobile">📱 Mobile Accessories</option>
+              <option value="hardware">🧰 Hardware / Electrical</option>
+              <option value="pet">🐾 Pet Supplies</option>
+              <option value="general">🏪 Other / Mixed Shop</option>
+            </select>
+            <div class="catalog-toolbar">
+              <div><strong id="catalogCountLabel">Choose products</strong><small>Tick the products you actually sell. Prices are optional.</small></div>
+              <button type="button" id="selectPopularProductsBtn" class="btn btn-soft btn-sm">Select popular</button>
+            </div>
+            <input id="catalogSearchInput" class="field-input catalog-search" type="search" placeholder="Search products in this category…" aria-label="Search starter products" />
+            <div id="catalogProductList" class="catalog-product-list"></div>
+            <div class="custom-product-row">
+              <input id="customProductNameInput" class="field-input" maxlength="60" placeholder="Add your own product" aria-label="Custom product name" />
+              <button type="button" id="addCustomProductBtn" class="btn btn-sage">+ Add</button>
+            </div>
+            <p class="catalog-footnote">Starter products are editable examples, not live stock or verified prices. You can add, remove or change prices anytime.</p>
           </div>
           <div class="field-group" style="margin-top:16px;">
             <div class="field-label">Local data backup</div>
@@ -1729,15 +1780,18 @@
               placeholder="Enter amount in ₹"
             />
           </div>
+          <div class="voice-amount-shortcuts" style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px">
+            <button type="button" class="btn btn-soft btn-sm" data-amount="20">₹20</button><button type="button" class="btn btn-soft btn-sm" data-amount="50">₹50</button><button type="button" class="btn btn-soft btn-sm" data-amount="100">₹100</button><button type="button" class="btn btn-soft btn-sm" data-amount="200">₹200</button>
+          </div>
+          <div class="kl-voice-row" style="margin:8px 0 12px"><button type="button" id="txAmountVoiceBtn" class="btn btn-soft btn-sm kl-voice-btn">🎙 Speak amount</button><span class="kl-voice-help">Try “one hundred and fifty”.</span></div>
           <div class="field-group" style="margin-bottom: 0;">
             <label for="txNoteInput" class="field-label">Item / Note</label>
             <input
               type="text"
               id="txNoteInput"
               class="field-input"
-              required
               maxlength="120"
-              placeholder="Tap a quick item below or type note"
+              placeholder="Optional: tap a quick item or add a note"
             />
             <div id="quickChipsBox" class="hidden">
               <span class="chips-caption">1-Tap Quick Items (fills item &amp; price if configured):</span>
@@ -1764,7 +1818,6 @@
       const I18N = {
         en: {},
         hi: {
-          "Dark mode":"डार्क मोड","Light mode":"लाइट मोड",
           "Language":"भाषा","Customer Live Passbook View — Read-Only":"ग्राहक की लाइव पासबुक — केवल देखने के लिए","Exit Preview":"प्रीव्यू बंद करें",
           "KhataLive · Smart Udhar, Daily Pocket-Book & 1-Tap Bill Blast":"खातालाइव · उधार, दैनिक खाता और एक टैप में बिल",
           "Saved on this device":"इस डिवाइस में सेव है","UPI ID:":"UPI ID:","WhatsApp Payment Reminders":"महीने के अंत में बिल भेजें",
@@ -1804,7 +1857,6 @@
           "Enter an item or note (1–120 characters).":"सामान या विवरण दर्ज करें (1–120 अक्षर)।"
         },
         te: {
-          "Dark mode":"డార్క్ మోడ్","Light mode":"లైట్ మోడ్",
           "Language":"భాష","Customer Live Passbook View — Read-Only":"కస్టమర్ లైవ్ పాస్‌బుక్ — చూడటానికి మాత్రమే","Exit Preview":"ప్రివ్యూ నుంచి బయటకు",
           "KhataLive · Smart Udhar, Daily Pocket-Book & 1-Tap Bill Blast":"ఖాతాలైవ్ · బాకీ ఖాతా, రోజువారీ లెడ్జర్ & ఒక్క ట్యాప్‌లో బిల్",
           "Saved on this device":"ఈ డివైస్‌లో సేవ్ అవుతుంది","UPI ID:":"UPI ID:","WhatsApp Payment Reminders":"నెలాఖరు బిల్ పంపండి",
@@ -1844,27 +1896,6 @@
           "Enter an item or note (1–120 characters).":"వస్తువు లేదా వివరాలు ఇవ్వండి (1–120 అక్షరాలు)."
         }
       };
-      const THEME_KEY = "khatalive_theme_v1";
-      function applyTheme(theme) {
-        const selected = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", selected);
-        try { localStorage.setItem(THEME_KEY, selected); } catch (_) {}
-        const button = document.getElementById("themeToggleBtn");
-        const label = document.getElementById("themeToggleLabel");
-        const icon = document.getElementById("themeToggleIcon");
-        if (button && label && icon) {
-          const nextLabel = selected === "dark" ? "Light mode" : "Dark mode";
-          label.textContent = (typeof tr === "function") ? tr(nextLabel) : nextLabel;
-          button.setAttribute("aria-label", selected === "dark" ? "Switch to light mode" : "Switch to dark mode");
-          icon.innerHTML = selected === "dark"
-            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-            : '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>';
-        }
-      }
-      let currentTheme = "light";
-      try { currentTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (_) {}
-      document.documentElement.setAttribute("data-theme", currentTheme);
-
       let currentLanguage = (() => {
         try { return ["en","hi","te"].includes(localStorage.getItem(LANGUAGE_KEY)) ? localStorage.getItem(LANGUAGE_KEY) : "en"; }
         catch (_) { return "en"; }
@@ -1922,9 +1953,11 @@
           shop: {
             name: "Rani Fancy, Tiffin & Daily Mart",
             upiId: "ranimart@okaxis",
+            category: "general",
             quickItems: DEFAULT_QUICK_ITEMS.slice()
           },
           blastSentIds: [],
+          orders: [],
           customers: [
             {
               id: "cust_meera_1",
@@ -2028,10 +2061,10 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
             return fallback;
           }
-          if (!Array.isArray(parsed.shop.quickItems) || parsed.shop.quickItems.length === 0) {
-            parsed.shop.quickItems = DEFAULT_QUICK_ITEMS.slice();
-          }
+          if (!Array.isArray(parsed.shop.quickItems)) parsed.shop.quickItems = DEFAULT_QUICK_ITEMS.slice();
+          if (typeof parsed.shop.category !== "string") parsed.shop.category = "general";
           if (!Array.isArray(parsed.blastSentIds)) parsed.blastSentIds = [];
+          if (!Array.isArray(parsed.orders)) parsed.orders = [];
           parsed.shop.name = String(parsed.shop.name || "My Shop").slice(0, 80);
           parsed.shop.upiId = String(parsed.shop.upiId || "").toLowerCase();
           parsed.customers = parsed.customers.filter(c => c && c.id && c.name && /^\d{10}$/.test(String(c.phone)) && Array.isArray(c.transactions));
@@ -2050,8 +2083,10 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
         } catch (e) {
-          showToast("Could not save to localStorage");
+          showToast("Could not save to this browser. Keep this tab open and export a backup.");
+          return false;
         }
       }
 
@@ -2394,8 +2429,12 @@
         document.getElementById("dashboardView").classList.toggle("hidden", screenName !== "dashboard");
         document.getElementById("billBlastView").classList.toggle("hidden", screenName !== "blast");
         document.getElementById("ledgerView").classList.toggle("hidden", screenName !== "ledger");
+        document.getElementById("customerShopView").classList.toggle("hidden", screenName !== "customerShop");
+        document.getElementById("ordersView").classList.toggle("hidden", screenName !== "orders");
 
         if (screenName === "dashboard") renderDashboard();
+        if (screenName === "customerShop") renderCustomerShop();
+        if (screenName === "orders") renderVendorOrders();
         if (screenName === "blast") renderBillBlastQueue();
         if (screenName === "ledger") renderLedgerView();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2404,7 +2443,9 @@
       // ==================== 1. RENDER DASHBOARD ====================
       function renderDashboard() {
         document.getElementById("headerShopName").textContent = state.shop.name;
-        document.getElementById("headerShopUpiValue").textContent = state.shop.upiId;
+        document.getElementById("headerShopUpiValue").textContent = state.shop.upiId || "UPI not added yet";
+        const orderBadge = document.getElementById("orderCountBadge");
+        if (orderBadge) orderBadge.textContent = (state.orders || []).filter(o => !["completed","cancelled"].includes(o.status)).length;
 
         let totalPending = 0;
         let activeDueCount = 0;
@@ -2664,7 +2705,7 @@
         document.getElementById("ledgerCustomerName").textContent = cust.name;
         document.getElementById("ledgerCustomerPhone").textContent = "+91 " + cust.phone;
         document.getElementById("ledgerShopMeta").textContent =
-          `${state.shop.name} · UPI: ${state.shop.upiId}`;
+          state.shop.upiId ? `${state.shop.name} · UPI: ${state.shop.upiId}` : `${state.shop.name} · UPI not configured`;
 
         const balEl = document.getElementById("ledgerNetBalance");
         balEl.textContent = formatINR(bal);
@@ -2689,9 +2730,14 @@
             "&am=" +
             encodeURIComponent(String(payable)) +
             "&cu=INR";
-          renderQrToCanvas(document.getElementById("upiQrCanvas"), upiPayload);
-          document.getElementById("qrPassbookSummary").textContent =
-            `Due Amount: ${formatINR(payable)} · Pay to ${state.shop.name} (${state.shop.upiId})`;
+          const hasUpi = Boolean(state.shop.upiId);
+          document.getElementById("upiQrCanvas").parentElement.classList.toggle("hidden", !hasUpi);
+          document.getElementById("copyUpiIdBtn").classList.toggle("hidden", !hasUpi);
+          document.getElementById("customerPaidBtn").classList.toggle("hidden", !hasUpi);
+          if (hasUpi) renderQrToCanvas(document.getElementById("upiQrCanvas"), upiPayload);
+          document.getElementById("qrPassbookSummary").textContent = hasUpi
+            ? `Due Amount: ${formatINR(payable)} · Pay to ${state.shop.name} (${state.shop.upiId})`
+            : "This shop has not added a UPI ID yet. Please contact the shop to arrange payment.";
         }
 
         document.getElementById("txCountPill").textContent =
@@ -2786,73 +2832,89 @@
         });
       });
 
-      // Shop & UPI Setup Modal
-      document.getElementById("openShopSetupBtn").addEventListener("click", () => {
+      // Category-based starter catalogue. Product names are common examples; vendors own prices and selection.
+      const SHOP_CATALOGUES = {
+        kirana: ["Rice 1 kg","Toor Dal 1 kg","Moong Dal 1 kg","Sugar 1 kg","Wheat Atta 5 kg","Sunflower Oil 1 L","Salt 1 kg","Tea Powder 250 g","Coffee 100 g","Milk 500 ml","Curd 500 g","Bread","Eggs (6 pcs)","Biscuit Packet","Rusk","Noodles Packet","Bath Soap","Detergent Powder","Toothpaste","Shampoo Sachet","Bisleri Water 1 L","Soft Drink 750 ml","Chips Packet","Matchbox"],
+        tiffin: ["Idli (2 pcs)","Plain Dosa","Masala Dosa","Vada (2 pcs)","Poori (2 pcs)","Upma","Pongal","Meals - Mini","Meals - Full","Curd Rice","Lemon Rice","Veg Biryani","Chapati (2 pcs)","Parotta","Tea","Coffee","Buttermilk","Parcel Charges"],
+        bakery: ["White Bread","Brown Bread","Bun","Pav (pack)","Rusk","Cream Bun","Veg Puff","Egg Puff","Samosa","Cup Cake","Chocolate Cake Slice","Black Forest Cake","Cookies","Khari","Donut","Milk Cake","Ladoo","Jalebi","Mixture","Birthday Cake (custom)"],
+        fruitveg: ["Tomato 1 kg","Onion 1 kg","Potato 1 kg","Green Chilli 100 g","Carrot 1 kg","Beans 500 g","Cucumber 500 g","Coriander Bunch","Lemon (4 pcs)","Ginger 100 g","Garlic 250 g","Banana (dozen)","Apple 1 kg","Orange 1 kg","Mango 1 kg","Papaya","Watermelon","Coconut (each)","Spinach Bunch","Curry Leaves"],
+        dairy: ["Milk 500 ml","Milk 1 L","Curd 500 g","Curd 1 kg","Buttermilk 500 ml","Paneer 200 g","Butter 100 g","Ghee 500 ml","Cheese Slices","Cheese Block","Flavoured Milk","Lassi","Cream 200 ml","Fresh Cream","Eggs (6 pcs)","Eggs (12 pcs)"],
+        stationery: ["A4 Notebook","Long Notebook","Small Notebook","Classmate Notebook","Pen - Blue","Pen - Black","Pencil","Eraser","Sharpener","Scale 15 cm","Geometry Box","Crayons","Colour Pencils","A4 Paper (ream)","Chart Paper","Glue Stick","Fevicol","File / Folder","Exam Pad","School Bag","Textbook","Photocopy (per page)","Printout (per page)"],
+        fancy: ["Hair Clips","Bangles","Earrings","Hair Bands","Rubber Bands","Comb","Kajal","Lipstick","Nail Polish","Face Powder","Face Wash","Moisturizer","Bindi Packet","Mehendi Cone","Safety Pins","Gift Wrap","Greeting Card","Teddy Bear","Imitation Chain","Cosmetic Pouch"],
+        clothing: ["Men's T-Shirt","Men's Shirt","Men's Jeans","Women's Kurti","Leggings","Women's Top","Saree","Dupatta","Kids T-Shirt","Kids Dress","Innerwear","Socks","Handkerchief","Nightwear","Track Pants","School Uniform","Belt","Cap","Alteration Charges"],
+        mobile: ["USB-C Cable","Micro USB Cable","iPhone Cable","20W Adapter","33W Adapter","Power Bank","Wired Earphones","Bluetooth Earbuds","Phone Case","Tempered Glass","Screen Guard","Mobile Stand","Car Charger","OTG Adapter","Memory Card","USB Drive","Aux Cable","Phone Ring Holder"],
+        hardware: ["LED Bulb 9W","LED Bulb 12W","Tube Light","Extension Board","Switch","Socket","Plug Top","Electrical Wire (metre)","Insulation Tape","PVC Pipe","Pipe Elbow","Tap","Door Lock","Hinge","Screw Pack","Nail Pack","Fevicol","Wall Putty","Paint Brush","Sandpaper","Drill Bit"],
+        pet: ["Dog Food 1 kg","Cat Food 1 kg","Puppy Food","Kitten Food","Pet Treats","Cat Litter","Pet Shampoo","Dog Leash","Pet Collar","Food Bowl","Water Bowl","Chew Toy","Pet Brush","Poop Bags","Bird Feed","Fish Food"],
+        general: ["Milk 500 ml","Bread","Eggs (6 pcs)","Rice 1 kg","Sugar 1 kg","Tea Powder","Biscuit Packet","Chips Packet","Soft Drink","Water Bottle","Bath Soap","Shampoo Sachet","Toothpaste","Detergent Powder","Notebook","Pen","Bangles","Hair Clips","Gift Pack","Daily Tiffin"]
+      };
+      const CATEGORY_LABELS = {kirana:"Kirana / General Store",tiffin:"Tiffin / Meals",bakery:"Bakery / Sweets",fruitveg:"Fruits & Vegetables",dairy:"Milk & Dairy",stationery:"Stationery / Books",fancy:"Fancy / Cosmetics",clothing:"Clothing",mobile:"Mobile Accessories",hardware:"Hardware / Electrical",pet:"Pet Supplies",general:"Other / Mixed Shop"};
+      let setupCatalogDraft = [];
+      function seedCategoryProducts(category) {
+        return (SHOP_CATALOGUES[category] || SHOP_CATALOGUES.general).map((label,index) => ({label,price:null,selected:index<14}));
+      }
+      function renderCatalogPicker() {
+        const list = document.getElementById("catalogProductList");
+        const query = (document.getElementById("catalogSearchInput").value || "").trim().toLowerCase();
+        const selected = setupCatalogDraft.filter(x => x.selected).length;
+        document.getElementById("catalogCountLabel").textContent = `${selected} products selected`;
+        const products = setupCatalogDraft.filter(x => !query || x.label.toLowerCase().includes(query));
+        list.innerHTML = products.length ? products.map((item) => `<label class="catalog-product ${item.selected ? "is-selected" : ""}"><input type="checkbox" data-catalog-name="${escapeHtml(item.label)}" ${item.selected ? "checked" : ""}><span class="catalog-product-name">${escapeHtml(item.label)}</span><input class="catalog-product-price" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="₹ price" aria-label="Price for ${escapeHtml(item.label)}" data-price-name="${escapeHtml(item.label)}" value="${item.price ?? ""}"></label>`).join("") : `<div class="catalog-empty">No matching products. Add it below as your own product.</div>`;
+        list.querySelectorAll("[data-catalog-name]").forEach(box => box.addEventListener("change", () => { const item=setupCatalogDraft.find(x=>x.label===box.dataset.catalogName); if(item){item.selected=box.checked;renderCatalogPicker();} }));
+        list.querySelectorAll("[data-price-name]").forEach(input => input.addEventListener("change", () => { const item=setupCatalogDraft.find(x=>x.label===input.dataset.priceName); if(item){item.price=input.value.trim()===""?null:Number(input.value); if(item.price!==null && (!Number.isFinite(item.price)||item.price<0)) item.price=null; } }));
+      }
+      function openShopSetup() {
         document.getElementById("shopNameInput").value = state.shop.name;
-        document.getElementById("shopUpiInput").value = state.shop.upiId;
-        document.getElementById("quickItemsConfigInput").value = state.shop.quickItems
-          .map((q) => (q.price ? `${q.label} @${q.price}` : q.label))
-          .join("\n");
+        document.getElementById("shopUpiInput").value = state.shop.upiId || "";
+        const category = state.shop.category || "general";
+        document.getElementById("shopCategoryInput").value = category;
+        const existing = state.shop.quickItems || [];
+        const base = (SHOP_CATALOGUES[category] || SHOP_CATALOGUES.general).map(label => {
+          const match=existing.find(x=>x.label.toLowerCase()===label.toLowerCase());
+          return {label,price:match?.price ?? null,selected:!!match};
+        });
+        existing.filter(x=>!base.some(y=>y.label.toLowerCase()===x.label.toLowerCase())).forEach(x=>base.push({...x,selected:true}));
+        setupCatalogDraft = base;
+        document.getElementById("catalogSearchInput").value = "";
+        document.getElementById("customProductNameInput").value = "";
+        renderCatalogPicker();
         document.getElementById("shopSetupError").textContent = "";
         openModal("shopSetupModal");
+      }
+      document.getElementById("openShopSetupBtn").addEventListener("click", openShopSetup);
+      document.getElementById("shopCategoryInput").addEventListener("change", e => {
+        const category=e.target.value;
+        setupCatalogDraft=seedCategoryProducts(category);
+        document.getElementById("catalogSearchInput").value="";
+        renderCatalogPicker();
       });
-
+      document.getElementById("catalogSearchInput").addEventListener("input", renderCatalogPicker);
+      document.getElementById("selectPopularProductsBtn").addEventListener("click", () => {
+        setupCatalogDraft.forEach((x,i)=>x.selected=i<14); renderCatalogPicker();
+      });
+      document.getElementById("addCustomProductBtn").addEventListener("click", () => {
+        const input=document.getElementById("customProductNameInput"); const label=input.value.trim();
+        if(!label) return;
+        if(setupCatalogDraft.some(x=>x.label.toLowerCase()===label.toLowerCase())) { showToast("Product is already in this list"); return; }
+        setupCatalogDraft.push({label,price:null,selected:true}); input.value=""; renderCatalogPicker();
+        document.getElementById("catalogProductList").scrollTop=document.getElementById("catalogProductList").scrollHeight;
+      });
+      document.getElementById("customProductNameInput").addEventListener("keydown", e => { if(e.key==="Enter"){e.preventDefault();document.getElementById("addCustomProductBtn").click();} });
       document.getElementById("shopSetupForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const nameVal = document.getElementById("shopNameInput").value.trim();
-        const upiVal = document.getElementById("shopUpiInput").value.trim();
-        const rawLines = document.getElementById("quickItemsConfigInput").value.split("\n");
-        const errEl = document.getElementById("shopSetupError");
-
-        clearInvalidFields(["shopNameInput", "shopUpiInput"]);
-        if (nameVal.length < 2 || nameVal.length > 80) {
-          setFieldError("shopNameInput", errEl, tr("Enter a shop name between 2 and 80 characters."));
-          return;
-        }
-        if (!/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z0-9]{2,64}$/.test(upiVal)) {
-          setFieldError("shopUpiInput", errEl, tr("Enter a valid UPI ID, for example shopname@okaxis."));
-          return;
-        }
-        const configLines = rawLines.map(line => line.trim()).filter(Boolean);
-        if (configLines.length > 30 || configLines.some(line => line.length > 60)) {
-          errEl.textContent = tr("Use up to 30 quick items; each item must be 60 characters or fewer.");
-          return;
-        }
-
-        const parsedItems = rawLines
-          .map((line) => line.trim())
-          .filter(Boolean)
-          .map((line) => {
-            const atMatch = line.match(/^(.+?)\s*@\s*(\d+(?:\.\d+)?)$/);
-            if (atMatch) {
-              return { label: atMatch[1].trim(), price: Number(atMatch[2]) };
-            }
-            const rupeeMatch = line.match(/₹\s*(\d+(?:\.\d+)?)/);
-            return {
-              label: line,
-              price: rupeeMatch ? Number(rupeeMatch[1]) : null
-            };
-          });
-
-        const uniqueLabels = new Set();
-        for (const item of parsedItems) {
-          const key = item.label.toLocaleLowerCase();
-          if (!item.label || item.label.length > 60 || uniqueLabels.has(key) ||
-              (item.price !== null && (!Number.isFinite(item.price) || item.price < 0 || item.price > 10000000))) {
-            errEl.textContent = tr("Check quick items: names must be unique (1–60 characters) and prices must be between ₹0 and ₹1,00,00,000.");
-            return;
-          }
-          uniqueLabels.add(key);
-        }
-        state.shop.name = nameVal;
-        state.shop.upiId = upiVal.toLowerCase();
-        state.shop.quickItems = parsedItems.length > 0 ? parsedItems : DEFAULT_QUICK_ITEMS.slice();
-        saveState();
-        closeModal("shopSetupModal");
-        renderDashboard();
-        if (currentScreen === "ledger") renderLedgerView();
-        if (currentScreen === "blast") renderBillBlastQueue();
-        showToast("Shop & UPI setup saved");
+        const nameVal=document.getElementById("shopNameInput").value.trim();
+        const upiVal=document.getElementById("shopUpiInput").value.trim();
+        const errEl=document.getElementById("shopSetupError");
+        clearInvalidFields(["shopNameInput","shopUpiInput"]);
+        if(nameVal.length<2||nameVal.length>80){setFieldError("shopNameInput",errEl,tr("Enter a shop name between 2 and 80 characters."));return;}
+        if(upiVal && !/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z0-9]{2,64}$/.test(upiVal)){setFieldError("shopUpiInput",errEl,tr("Enter a valid UPI ID, for example shopname@okaxis."));return;}
+        const chosen=setupCatalogDraft.filter(x=>x.selected).map(x=>({label:x.label.trim(),price:x.price===null||x.price===""?null:Number(x.price)}));
+        if(chosen.length>250 || chosen.some(x=>!x.label||x.label.length>60||(x.price!==null&&(!Number.isFinite(x.price)||x.price<0||x.price>10000000)))){errEl.textContent="Please check product names and prices. Select up to 250 products; prices must be valid positive amounts.";return;}
+        const seen=new Set(); for(const item of chosen){const key=item.label.toLowerCase();if(seen.has(key)){errEl.textContent="Remove duplicate product names before saving.";return;}seen.add(key);}
+        state.shop.name=nameVal; state.shop.upiId=upiVal.toLowerCase(); state.shop.category=document.getElementById("shopCategoryInput").value;
+        state.shop.quickItems=chosen;
+        saveState(); closeModal("shopSetupModal"); renderDashboard();
+        if(currentScreen==="ledger") renderLedgerView(); if(currentScreen==="blast") renderBillBlastQueue();
+        showToast("Shop profile and product list saved");
       });
 
       // Add Customer Modal
@@ -2925,6 +2987,7 @@
         setTimeout(() => document.getElementById("txAmountInput").focus(), 40);
       }
 
+      document.querySelectorAll("[data-amount]").forEach(btn=>btn.addEventListener("click",()=>{document.getElementById("txAmountInput").value=btn.dataset.amount;}));
       function renderQuickChips() {
         const container = document.getElementById("quickChipsContainer");
         container.innerHTML = state.shop.quickItems
@@ -2964,8 +3027,8 @@
           setFieldError("txAmountInput", errEl, tr("Enter an amount greater than ₹0, up to ₹1,00,00,000, with at most 2 decimal places."));
           return;
         }
-        if (!note || note.length > 120) {
-          setFieldError("txNoteInput", errEl, tr("Enter an item or note (1–120 characters)."));
+        if (note.length > 120) {
+          setFieldError("txNoteInput", errEl, tr("Keep the note within 120 characters."));
           return;
         }
 
@@ -2973,7 +3036,7 @@
           id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           type: activeTxType,
           amount: amount,
-          note: note,
+          note: note || (activeTxType === "credit" ? "Quick Udhar entry" : "Payment received"),
           timestamp: Date.now(),
           locked: true
         });
@@ -3010,6 +3073,87 @@
         showToast("Payment alert sent to shopkeeper for verification");
       });
 
+
+      // ==================== CUSTOMER SHOP + ORDER INBOX + VOICE ====================
+      let customerCart = {};
+      let activeOrderFilter = "all";
+      const ORDER_FLOW = ["new", "accepted", "preparing", "ready", "completed"];
+      const ORDER_LABELS = {new:"New request",accepted:"Accepted",preparing:"Preparing",ready:"Ready for pickup",completed:"Completed",rejected:"Rejected",cancelled:"Cancelled"};
+      function makeOrderRef(){return "KL-" + String(Date.now()).slice(-6) + String(Math.floor(Math.random()*90+10));}
+      function cleanIndianPhone(value){let d=String(value||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d;}
+      function renderCustomerShop() {
+        document.getElementById("storeShopName").textContent = state.shop.name;
+        document.getElementById("storeCategoryLabel").textContent = (state.shop.category || "general").replace(/[-_]/g," ");
+        const grid=document.getElementById("storeProductGrid");
+        const query=(document.getElementById("storeProductSearch")?.value||"").trim().toLowerCase();
+        const items=(state.shop.quickItems||[]).filter(x=>x&&x.label&&x.label.toLowerCase().includes(query)).slice(0,250);
+        grid.innerHTML=items.length?items.map((item,i)=>{const key=String(item.label);const qty=customerCart[key]?.qty||0;return `<article class="kl-store-product"><div class="kl-product-card-top"><strong>${escapeHtml(item.label)}</strong>${qty?`<span class="kl-qty-badge">${qty} added</span>`:""}</div><div class="kl-muted">${item.price!==null&&item.price!==""&&Number.isFinite(Number(item.price))?formatINR(Number(item.price))+" · listed price":"Price confirmed by shop"}</div><button type="button" class="btn ${qty?"btn-sage":"btn-soft"} btn-sm" data-store-add="${i}" aria-label="Add ${escapeHtml(item.label)}">${qty?"+ Add another":"+ Add to request"}</button></article>`;}).join(""):`<div class="kl-empty-products">${query?"No matching products. Try another search or describe the item below.":"This shop has not added products yet. You can still describe what you need below."}</div>`;
+        grid.querySelectorAll("[data-store-add]").forEach(btn=>btn.addEventListener("click",()=>{const item=items[Number(btn.dataset.storeAdd)];if(!item)return;const key=String(item.label);customerCart[key]=customerCart[key]||{label:item.label,price:item.price??null,qty:0};customerCart[key].qty=Math.min(99,customerCart[key].qty+1);renderCustomerShop();}));
+        renderCustomerCart();
+      }
+      function renderCustomerCart(){
+        const root=document.getElementById("storeCartLines");if(!root)return;const rows=Object.values(customerCart);const count=rows.reduce((n,x)=>n+x.qty,0);document.getElementById("storeCartCount").textContent=count+" item"+(count===1?"":"s");
+        root.innerHTML=rows.length?rows.map(x=>`<div class="kl-cart-line"><div class="kl-cart-label"><strong>${escapeHtml(x.label)}</strong><small>${x.price!==null&&x.price!==""?formatINR(Number(x.price))+" each":"Price to confirm"}</small></div><div class="kl-qty-control"><button type="button" data-cart-minus="${escapeHtml(x.label)}" aria-label="Remove one ${escapeHtml(x.label)}">−</button><b>${x.qty}</b><button type="button" data-cart-plus="${escapeHtml(x.label)}" aria-label="Add one ${escapeHtml(x.label)}">+</button></div></div>`).join(""):'<p class="kl-muted">Your selected items will appear here. You can also send a written or spoken request.</p>';
+        root.querySelectorAll("[data-cart-minus]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.cartMinus;if(customerCart[k]){customerCart[k].qty--;if(customerCart[k].qty<=0)delete customerCart[k];renderCustomerShop();}}));
+        root.querySelectorAll("[data-cart-plus]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.cartPlus;if(customerCart[k]&&customerCart[k].qty<99){customerCart[k].qty++;renderCustomerShop();}}));
+      }
+      function updateStoreCartCount(){renderCustomerCart();}
+      function renderVendorOrders(){
+        const root=document.getElementById("vendorOrdersList");let orders=(state.orders||[]).slice().sort((a,b)=>b.createdAt-a.createdAt);
+        if(activeOrderFilter==="new")orders=orders.filter(o=>o.status==="new");else if(activeOrderFilter==="active")orders=orders.filter(o=>["accepted","preparing","ready"].includes(o.status));else if(activeOrderFilter==="completed")orders=orders.filter(o=>["completed","rejected","cancelled"].includes(o.status));
+        if(!orders.length){root.innerHTML='<div class="kl-empty-orders"><div class="kl-empty-icon">📦</div><strong>No orders in this view</strong><p class="kl-muted">New customer requests will appear here when submitted in this browser.</p></div>';return;}
+        root.innerHTML=orders.map(o=>{const status=o.status||"new";const next=ORDER_FLOW[Math.min(ORDER_FLOW.indexOf(status)+1,ORDER_FLOW.length-1)];return `<article class="kl-order-card"><div class="kl-order-top"><div><div class="kl-order-ref">${escapeHtml(o.reference||o.id)}</div><strong>${escapeHtml(o.customerName)}</strong><div class="kl-muted">${escapeHtml(o.phone)} · ${new Date(o.createdAt).toLocaleString()}</div></div><span class="kl-status kl-status-${escapeHtml(status)}">${escapeHtml(ORDER_LABELS[status]||status)}</span></div><div class="kl-order-items">${escapeHtml(o.items).replace(/\n/g,"<br>")}</div>${o.note?`<p class="kl-order-note">Note: ${escapeHtml(o.note)}</p>`:""}<div class="kl-order-confirm-grid"><label class="field-group"><span class="field-label">Confirmed total (₹)</span><input id="order-price-${escapeAttr(o.id)}" class="field-input" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" placeholder="Enter checked total" value="${o.confirmedTotal??""}" ${["completed","rejected","cancelled"].includes(status)?"disabled":""}></label><label class="field-group"><span class="field-label">Order status</span><select class="field-input" data-order-status="${escapeAttr(o.id)}" ${["completed","rejected","cancelled"].includes(status)?"disabled":""}><option value="new" ${status==="new"?"selected":""}>New request</option><option value="accepted" ${status==="accepted"?"selected":""}>Accepted</option><option value="preparing" ${status==="preparing"?"selected":""}>Preparing</option><option value="ready" ${status==="ready"?"selected":""}>Ready for pickup</option><option value="completed" ${status==="completed"?"selected":""}>Completed</option><option value="rejected" ${status==="rejected"?"selected":""}>Reject request</option><option value="cancelled" ${status==="cancelled"?"selected":""}>Cancelled</option></select></label></div><div class="kl-order-actions"><button class="btn btn-sage btn-sm" data-order-action="confirm" data-order-id="${escapeAttr(o.id)}" ${["completed","rejected","cancelled"].includes(status)?"disabled":""}>Confirm price & accept</button>${o.confirmedTotal!=null&&status==="completed"&&!o.khataLinkedAt?`<button class="btn btn-soft btn-sm" data-order-action="khata" data-order-id="${escapeAttr(o.id)}">Add to Khata (Udhar)</button>`:""}<button class="btn btn-soft btn-sm" data-order-action="whatsapp" data-order-id="${escapeAttr(o.id)}">WhatsApp customer</button></div>${o.khataLinkedAt?'<p class="kl-linked-note">✓ Added to customer Khata by vendor</p>':""}</article>`;}).join("");
+        root.querySelectorAll("[data-order-action=confirm]").forEach(btn=>btn.addEventListener("click",()=>{const o=state.orders.find(x=>x.id===btn.dataset.orderId);if(!o)return;const input=document.getElementById("order-price-"+o.id);const val=input.value;if(val===""||!Number.isFinite(Number(val))||Number(val)<=0||Number(val)>10000000){input.setAttribute("aria-invalid","true");showToast("Enter a valid confirmed total greater than ₹0");return;}o.confirmedTotal=Number(val);o.status="accepted";o.updatedAt=Date.now();o.history=Array.isArray(o.history)?o.history:[];o.history.push({status:"accepted",at:Date.now()});saveState();renderVendorOrders();showToast("Price confirmed and order accepted. Share the confirmation with the customer.");}));
+        root.querySelectorAll("[data-order-status]").forEach(sel=>sel.addEventListener("change",()=>{const o=state.orders.find(x=>x.id===sel.dataset.orderStatus);if(!o)return;const next=sel.value;const allowed={new:["accepted","rejected","cancelled"],accepted:["preparing","cancelled"],preparing:["ready","cancelled"],ready:["completed","cancelled"]};if(!(allowed[o.status||"new"]||[]).includes(next)){showToast("Follow the order steps in sequence. You cannot skip a stage.");sel.value=o.status||"new";return;}if(next==="accepted"&&!(Number(o.confirmedTotal)>0)){showToast("Confirm the final price before accepting this order");sel.value=o.status||"new";return;}o.status=next;o.updatedAt=Date.now();o.history=Array.isArray(o.history)?o.history:[];o.history.push({status:next,at:Date.now()});saveState();renderVendorOrders();showToast("Order status updated");}));
+        root.querySelectorAll("[data-order-action=whatsapp]").forEach(btn=>btn.addEventListener("click",()=>{const o=state.orders.find(x=>x.id===btn.dataset.orderId);if(!o)return;const message=`${state.shop.name}: Order ${o.reference||o.id} is ${ORDER_LABELS[o.status]||o.status}.${o.confirmedTotal?" Confirmed total: "+formatINR(o.confirmedTotal):" We will confirm price and availability shortly."}`;window.open(`https://wa.me/91${cleanIndianPhone(o.phone)}?text=${encodeURIComponent(message)}`,"_blank","noopener");}));
+        root.querySelectorAll("[data-order-action=khata]").forEach(btn=>btn.addEventListener("click",()=>{const o=state.orders.find(x=>x.id===btn.dataset.orderId);if(!o||o.khataLinkedAt)return;if(!(Number(o.confirmedTotal)>0)){showToast("Confirm the order total first");return;}let cust=state.customers.find(c=>cleanIndianPhone(c.phone)===cleanIndianPhone(o.phone));if(!cust){cust={id:"cust_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),name:o.customerName,phone:cleanIndianPhone(o.phone),transactions:[]};state.customers.unshift(cust);}cust.transactions.push({id:"tx_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),type:"credit",amount:Number(o.confirmedTotal),note:"Order "+(o.reference||o.id),timestamp:Date.now(),locked:true});o.khataLinkedAt=Date.now();o.khataCustomerId=cust.id;saveState();renderVendorOrders();renderDashboard();showToast("Order total added to Khata as Udhar by your choice");}));
+      }
+      // Keep the vendor inbox fresh when a customer submits from another tab
+      // of the same origin. Separate devices still require a shared backend.
+      window.addEventListener("storage",event=>{
+        if(event.key!==STORAGE_KEY||!event.newValue)return;
+        try{
+          const incoming=JSON.parse(event.newValue);
+          if(!incoming||!Array.isArray(incoming.orders))return;
+          state.orders=incoming.orders;
+          if(currentScreen==="orders")renderVendorOrders();
+          renderDashboard();
+        }catch(_){/* Ignore malformed external storage updates. */}
+      });
+      document.getElementById("customerOrderForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("storeCustomerName").value.trim();const phone=cleanIndianPhone(document.getElementById("storeCustomerPhone").value);const freeText=document.getElementById("storeOrderText").value.trim();const err=document.getElementById("storeOrderError");err.textContent="";document.getElementById("storeCustomerPhone").setAttribute("aria-invalid","false");if(name.length<2||name.length>80||!/[\p{L}]/u.test(name)){err.textContent="Enter a valid name (2–80 characters).";return;}if(!/^[6-9]\d{9}$/.test(phone)){err.textContent="Enter a valid 10-digit Indian mobile number starting with 6–9.";document.getElementById("storeCustomerPhone").setAttribute("aria-invalid","true");return;}const cartLines=Object.values(customerCart).filter(x=>x.qty>0).map(x=>`${x.qty} × ${x.label}`);const items=[...cartLines,freeText].filter(Boolean).join("\n");if(!items){err.textContent="Add at least one product or describe what you need.";return;}if(items.length>500){err.textContent="Your request is too long. Keep it within 500 characters.";return;}const now=Date.now();const ref=makeOrderRef();state.orders=Array.isArray(state.orders)?state.orders:[];const newOrder={id:"ord_"+now+"_"+Math.random().toString(36).slice(2,6),reference:ref,customerName:name,phone,items,note:document.getElementById("storeOrderNote").value.trim(),status:"new",confirmedTotal:null,createdAt:now,updatedAt:now,history:[{status:"new",at:now}]};state.orders.unshift(newOrder);saveState();renderVendorOrders();renderDashboard();e.target.reset();customerCart={};renderCustomerShop();document.getElementById("trackedOrderResult").innerHTML=`<div class="kl-track-result"><strong>Request received in this browser</strong><p>Your reference: <b>${ref}</b></p><p>Keep this reference to check status below. The shop still needs to confirm availability and price.</p></div>`;document.getElementById("trackOrderRef").value=ref;document.getElementById("trackOrderPhone").value=phone;document.getElementById("trackedOrderResult").scrollIntoView({behavior:"smooth",block:"nearest"});showToast("Order request saved. Reference: "+ref);});
+      document.getElementById("trackOrderForm").addEventListener("submit",e=>{e.preventDefault();const ref=document.getElementById("trackOrderRef").value.trim().toUpperCase();const phone=cleanIndianPhone(document.getElementById("trackOrderPhone").value);const root=document.getElementById("trackedOrderResult");if(!/^KL-[A-Z0-9]{6,18}$/.test(ref)||!/^([6-9]\d{9})$/.test(phone)){root.innerHTML='<p class="field-err">Enter a valid order reference and 10-digit mobile number.</p>';return;}const o=(state.orders||[]).find(x=>(x.reference||"").toUpperCase()===ref&&cleanIndianPhone(x.phone)===phone);if(!o){root.innerHTML='<p class="field-err">No matching order found in this browser. Check the reference and mobile number.</p>';return;}const priceLine=o.confirmedTotal?`<strong>Confirmed total: ${formatINR(o.confirmedTotal)}</strong>`:'<p class="kl-muted">The shop has not confirmed the final price yet.</p>';root.innerHTML=`<div class="kl-track-result"><div class="kl-order-top"><strong>${escapeHtml(o.reference)}</strong><span class="kl-status kl-status-${escapeHtml(o.status)}">${escapeHtml(ORDER_LABELS[o.status]||o.status)}</span></div><p>${escapeHtml(o.items).replace(/\n/g,"<br>")}</p>${priceLine}<p class="kl-muted">Last updated: ${new Date(o.updatedAt||o.createdAt).toLocaleString()}</p></div>`;});
+      document.getElementById("storeProductSearch").addEventListener("input",renderCustomerShop);
+      document.querySelectorAll("[data-order-filter]").forEach(btn=>btn.addEventListener("click",()=>{activeOrderFilter=btn.dataset.orderFilter;document.querySelectorAll("[data-order-filter]").forEach(x=>x.classList.toggle("is-active",x===btn));renderVendorOrders();}));
+      function startVoiceCapture(targetId,buttonId){
+        const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const btn=document.getElementById(buttonId);const target=document.getElementById(targetId);
+        if(!SR){showToast("Voice recognition is not supported here. Use your phone keyboard microphone instead.");target.focus();return;}
+        const rec=new SR();rec.lang=currentLanguage==="hi"?"hi-IN":currentLanguage==="te"?"te-IN":"en-IN";rec.interimResults=false;rec.maxAlternatives=1;btn.disabled=true;btn.textContent="🎙 Listening…";
+        rec.onresult=ev=>{const said=ev.results?.[0]?.[0]?.transcript||"";target.value=(target.value.trim()?target.value.trim()+" ":"")+said;target.dispatchEvent(new Event("input",{bubbles:true}));};
+        rec.onerror=()=>showToast("Could not capture speech. You can use keyboard voice typing.");rec.onend=()=>{btn.disabled=false;btn.textContent=buttonId==="storeVoiceBtn"?"🎙 Speak order":"🎙 Speak note";};try{rec.start();}catch(_){btn.disabled=false;btn.textContent="🎙 Speak note";showToast("Voice input could not start. Try keyboard dictation.");}
+      }
+      function parseSpokenAmount(raw){
+        const text=String(raw||"").toLowerCase().replace(/rupees?|rs\.?|inr|only|and/g," ").trim();
+        const digit=text.match(/\d+(?:\.\d{1,2})?/);if(digit)return Number(digit[0]);
+        const small={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+        let total=0,part=0,seen=false;for(const w of text.split(/[^a-z]+/).filter(Boolean)){if(w in small){part+=small[w];seen=true;}else if(w==="hundred"){part=Math.max(1,part)*100;seen=true;}else if(w==="thousand"){total+=Math.max(1,part)*1000;part=0;seen=true;}else if(w==="lakh"){total+=Math.max(1,part)*100000;part=0;seen=true;}else if(w==="half"){part+=0.5;seen=true;}}return seen?total+part:null;
+      }
+      document.getElementById("txAmountVoiceBtn").addEventListener("click",()=>{
+        const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showToast("Voice recognition is not supported. Use keyboard dictation or enter the amount.");return;}
+        const btn=document.getElementById("txAmountVoiceBtn"),rec=new SR();rec.lang=currentLanguage==="hi"?"hi-IN":currentLanguage==="te"?"te-IN":"en-IN";rec.maxAlternatives=1;rec.interimResults=false;btn.disabled=true;btn.textContent="🎙 Listening…";
+        rec.onresult=ev=>{const spoken=ev.results?.[0]?.[0]?.transcript||"";const amount=parseSpokenAmount(spoken);if(amount!==null&&Number.isFinite(amount)&&amount>0){document.getElementById("txAmountInput").value=String(amount);showToast("Amount captured: "+formatINR(amount));}else showToast("Could not understand the amount. Try saying digits or use the keypad.");};rec.onerror=()=>showToast("Could not capture speech. Try again or use the keypad.");rec.onend=()=>{btn.disabled=false;btn.textContent="🎙 Speak amount";};try{rec.start();}catch(_){btn.disabled=false;btn.textContent="🎙 Speak amount";showToast("Voice input could not start.");}
+      });
+      const txVoice=document.createElement("button");txVoice.type="button";txVoice.id="txVoiceBtn";txVoice.className="btn btn-soft btn-sm kl-voice-btn";txVoice.textContent="🎙 Speak note";txVoice.addEventListener("click",()=>startVoiceCapture("txNoteInput","txVoiceBtn"));
+      const txNote=document.getElementById("txNoteInput");txNote.parentElement.insertBefore(txVoice,txNote.nextSibling);const txVoiceHelp=document.createElement("div");txVoiceHelp.className="kl-voice-help";txVoiceHelp.textContent="Optional voice entry. Audio is not stored by KhataLive; browser speech support and permission are required. Phone keyboard dictation is another option.";txVoice.after(txVoiceHelp);
+      document.getElementById("storeVoiceBtn").addEventListener("click",()=>startVoiceCapture("storeOrderText","storeVoiceBtn"));
+      document.getElementById("openCustomerShopBtn").addEventListener("click",()=>showScreen("customerShop"));
+      document.getElementById("backFromCustomerShopBtn").addEventListener("click",()=>showScreen("dashboard"));
+      document.getElementById("openOrdersBtn").addEventListener("click",()=>showScreen("orders"));
+      document.getElementById("backFromOrdersBtn").addEventListener("click",()=>showScreen("dashboard"));
+      document.getElementById("shareCustomerShopBtn").addEventListener("click",()=>{
+        const url=location.href.split("#")[0]+"#customer-shop";
+        if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>showToast("Demo link copied. Browser-only data is not shared across devices."),()=>showToast(url));}else showToast(url);
+      });
+      if(location.hash==="#customer-shop"){showScreen("customerShop");}
 
       // Local browser backup: export/import JSON. No data is sent to a server.
       document.getElementById("exportBackupBtn").addEventListener("click", () => {
@@ -3116,11 +3260,6 @@
         return escapeHtml(str);
       }
 
-      applyTheme(currentTheme);
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        currentTheme = currentTheme === "dark" ? "light" : "dark";
-        applyTheme(currentTheme);
-      });
       const languageSelect = document.getElementById("languageSelect");
       languageSelect.value = currentLanguage;
       languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
